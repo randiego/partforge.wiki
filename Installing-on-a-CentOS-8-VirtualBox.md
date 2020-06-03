@@ -1,4 +1,4 @@
-# Installing PartForge on a CentOS 8 VirtualBox
+# Installing on a CentOS 8 VirtualBox
 
 At the time of writing, this installation result in a CentOS 8 virtualbox image running PartForge with the following stack:
 * Apache 2.4.37
