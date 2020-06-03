@@ -45,16 +45,6 @@ exit
 Make sure you do NOT see the value ONLY_FULL_GROUP_BY.  If this value is present, you will need to edit the /etc/my.cnf to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart.  Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY option.
 
 
-Now we add the database and user we need for PartForge. Replace MYPARTFORGEDBPASSWORD with a real password:
-
-```
-mysql -u root -p
-CREATE USER 'partforgeuser'@'localhost' IDENTIFIED BY 'MYPARTFORGEDBPASSWORD';
-CREATE DATABASE partforgedb;
-GRANT ALL PRIVILEGES ON partforgedb.* TO 'partforgeuser'@'localhost';
-FLUSH PRIVILEGES;
-exit
-```
 Install PHP (7.2 in this case):
 
 ```
@@ -77,8 +67,15 @@ unzip master
 cd randiego-partforge-xxxxxxx    (or whatever its called)
 mv partforge /var/www
 ```
-
-We save it to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```.  
+We save it to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```.  Copy the config file into place and set file and folder permissions as follows:
+```
+cp /var/www/partforge/config-sample.php /var/www/partforge/config.php
+chmod 666 /var/www/partforge/config.php
+chmod 777 /var/www/partforge/public/documents
+chmod 644 /var/www/partforge/public/.htaccess
+chmod 755 /var/www/partforge/public
+chmod 777 /var/www/partforge/sessions
+```
 
 ##### 2. Create an Apache alias called partforge that points to the /public directory in the install package.
 
@@ -110,16 +107,16 @@ RewriteRule ^.*$ /partforge/index.php
 
 ##### 4. Create the database.
 
-You can open phpMyAdmin or some other MySql management program and create a new database (select utf8_general_ci for collation) called, say, partforgedb and add a read/write access user and password (partforgeuser, partforgepw) with local access and grant all permissions on the database partfforgedb.
-
-Or, if you have shell access, do the following:
+Now we add the database and user we need for PartForge. Replace MYPARTFORGEDBPASSWORD with a real password:
 
 ```
 mysql -u root -p
->CREATE USER 'partforgeuser'@'localhost' IDENTIFIED BY 'partforgepw';
->CREATE DATABASE partforgedb;
->GRANT ALL PRIVILEGES ON partforgedb.* TO 'partforgeuser'@'localhost';
-``` 
+CREATE USER 'partforgeuser'@'localhost' IDENTIFIED BY 'MYPARTFORGEDBPASSWORD';
+CREATE DATABASE partforgedb;
+GRANT ALL PRIVILEGES ON partforgedb.* TO 'partforgeuser'@'localhost';
+FLUSH PRIVILEGES;
+exit
+```
 
 ##### 5. Browse to ```http://[host]/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.
 Note that if you get a 403 Forbidden message instead of the installer page, you may need to disable SELinux if you have that.  
