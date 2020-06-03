@@ -2,27 +2,28 @@
 
 These instructions were vetted on a Windows 10 machine.
 
-### 1. Download and run the VirtualBox CentOS image.
+## Download and run the VirtualBox CentOS image.
 
-* Go to https://www.linuxvmimages.com/ and download the VirtualBox image for the CentOS 8 Minimal Installation.   
-* If you don't already have the Oracle VM VirtualBox Manager, go to https://www.virtualbox.org/ and download it and install.  Take note of the login details for the image (username = centos, password = centos).
-* Extract the .ova file and import it using the VirtualBox Manager.
-* Start the image to bootup the virtual machine.  You may be asked to select your network adaptor.
+Go to https://www.linuxvmimages.com/ and download the VirtualBox image for the CentOS 8 Minimal Installation. Take note of the login details for the image (username = centos, password = centos).  
 
-### 2. Once the VM is running, you can log in using the indicated username and password.  
+If you don't already have the Oracle VM VirtualBox Manager, go to https://www.virtualbox.org/ and download it and install.  
 
-You can log in from the console that pops up, or note the displayed ip address on the welcome message on the console and then use a terminal program like PuTTY (https://www.putty.org/) to SSH to the IP address of the VM.
+Extract the .ova file and import it using the VirtualBox Manager.
+
+Start the image to bootup the virtual machine.  You may be asked to select your network adaptor the first time.
+
+## Once the VM is running, you can log in using the indicated username and password.  
+
+You can log in from the console that pops up, or note the displayed ip address on the welcome message on the console and then use a terminal program (On windows: https://www.putty.org/) to SSH to the IP address of the VM.
 
 Once you are logged make sure you have the following tools by installing them like so...
 ```
 sudo yum install nano
 sudo yum install wget
 ```
+## Install Apache, MariaDB, and php
 
-
-## 3. Install Apache, MariaDB, and php
-
-Install Apache as follows:
+### Install Apache as follows:
 ```
 sudo yum install httpd
 sudo systemctl enable httpd.service
@@ -32,14 +33,14 @@ sudo firewall-cmd --reload
 ```
 Open a web browser and navigate to the same IP address as above.  You should see the Apache server test page.
 
-Relax the current and permanent SELinux security settings as follows
+### Relax the SELinux security settings as follows.  The nano command opens an editor:
 ```
 sudo setenforce 0
 sudo nano /etc/selinux/config
 ```
 Change the line to  ```SELINUX=permissive``` and write the file out.
 
-Install MariaDB as follows:
+### Install and configure MariaDB as follows:
 
 ```
 sudo yum install mariadb-server
@@ -49,7 +50,7 @@ sudo mysql_secure_installation
 ```
 The last command will walk you through a wizard to secure the installation of MariaDB.  Set a root password (e.g., "admin") and follow other recommendations.
 
-Now we need to make sure mariadb is configured properly for PartForge.  Use the command mode as follows to view the sql_mode parameter:
+Now we need to make sure mariadb is configured properly for PartForge.  Use the command line as follows to view the sql_mode parameter:
 
 ```
 mysql -u root -p
@@ -58,8 +59,7 @@ exit
 ```
 Make sure you do NOT see the value ONLY_FULL_GROUP_BY.  If this value is present, you will need to edit the /etc/my.cnf to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart.  Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY option.
 
-
-Install PHP (7.2 in this case):
+### Install PHP (7.2 in this case):
 
 ```
 sudo yum install php php-mysqlnd
@@ -67,7 +67,7 @@ sudo systemctl restart httpd
 ```
 ## Install PartForge and Configure
 
-##### 1. Download PartForge source and put it on the server.
+### Download PartForge source and put it on the server.
 
 Load the source onto the server. 
 
