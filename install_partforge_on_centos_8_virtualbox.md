@@ -107,9 +107,9 @@ exit
 
 ##### 5. Browse to ```http://[host]/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.  Here are some actions that might be needed:
 
-* Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the set the line for the date.timezone.  For example:
+* Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the set the line for the date.timezone (see https://www.php.net/manual/en/timezones.php).  For example:
 ```
-date.timezone = America/Los Angeles
+date.timezone = America/Los_Angeles
 ```
 Save and exit.
 Restart server with ```sudo systemctl restart php-fpm``` and refresh the install.php page to see the error fixed.
