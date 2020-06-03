@@ -13,6 +13,13 @@ These instructions were vetted on a Windows 10 machine.
 
 You can log in from the console that pops up, or note the displayed ip address on the welcome message on the console and then use a terminal program like PuTTY (https://www.putty.org/) to SSH to the IP address of the VM.
 
+Once you are logged make sure you have the following tools by installing them like so...
+```
+sudo yum install nano
+sudo yum install wget
+```
+
+
 ## 3. Install Apache, MariaDB, and php
 
 Install Apache as follows:
@@ -24,6 +31,13 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
 Open a web browser and navigate to the same IP address as above.  You should see the Apache server test page.
+
+Relax the current and permanent SELinux security settings as follows
+```
+sudo setenforce 0
+sudo nano /etc/selinux/config
+```
+Change the line to  ```SELINUX=permissive``` and write the file out.
 
 Install MariaDB as follows:
 
@@ -53,21 +67,17 @@ sudo systemctl restart httpd
 ```
 ## Install PartForge and Configure
 
-You will need a text editor for some of the following.  To install nano:
-```
-sudo yum install nano
-```
-##### 1. Download ZIP from https://github.com/randiego/partforge/zipball/master and put it on the server.
+##### 1. Download PartForge source and put it on the server.
 
-You can unpack the PartForge file structure on a PC and upload it to your server, or if you are logged into your server with shell access:
+Load the source onto the server. 
 
 ```
 wget https://github.com/randiego/partforge/zipball/master
 unzip master
 cd randiego-partforge-xxxxxxx    (or whatever its called)
-mv partforge /var/www
+sudo mv partforge /var/www
 ```
-We save it to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```.  Copy the config file into place and set file and folder permissions as follows:
+This saves it to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```.  Copy the config file into place, as well as the Apache config, and set file and folder permissions as follows:
 ```
 cp /var/www/partforge/config-sample.php /var/www/partforge/config.php
 chmod 666 /var/www/partforge/config.php
@@ -76,22 +86,12 @@ chmod 644 /var/www/partforge/public/.htaccess
 chmod 755 /var/www/partforge/public
 chmod 777 /var/www/partforge/sessions
 ```
-
-##### 2. Create an Apache alias called partforge that points to the /public directory in the install package.
-
-In Centos/Redhat, this can normally be done by adding the file partforge.conf (content as follows) to the ```/etc/httpd/conf.d/``` directory.
-
+Install the Apache config file that will create a /partforge alias to the public directory:
 ```
-Alias /partforge/ "/var/www/partforge/public/" 
-<Directory "/var/www/partforge/public/">
-    Options Indexes FollowSymLinks MultiViews
-    AllowOverride all
-    Order allow,deny
-    Allow from all
-</Directory>
+sudo mv partforge.conf /etc/httpd/conf.d
+sudo chown root:root /etc/httpd/conf.d/partforge.conf
+sudo systemctl restart httpd.service
 ```
-
-You may need to restart the webserver.
 
 ##### 3. Edit the /var/www/partforge/public/.htaccess file uncomment the correct section.
 
