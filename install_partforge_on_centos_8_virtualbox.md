@@ -92,34 +92,45 @@ sudo mv partforge.conf /etc/httpd/conf.d
 sudo chown root:root /etc/httpd/conf.d/partforge.conf
 sudo systemctl restart httpd.service
 ```
-
-##### 3. Edit the /var/www/partforge/public/.htaccess file uncomment the correct section.
-
-For use with aliases in this installation example, your .htaccess file should look like this:
-
-```
-RewriteEngine on
-RewriteCond %{SCRIPT_FILENAME} !-f
-RewriteCond %{SCRIPT_FILENAME} !-d
-RewriteCond %{REQUEST_URI} ^/partforge
-RewriteRule ^.*$ /partforge/index.php
-```
-
 ##### 4. Create the database.
 
-Now we add the database and user we need for PartForge. Replace MYPARTFORGEDBPASSWORD with a real password:
+Now we add the database and user we need for PartForge. Replace ```partforgepw``` with a real password:
 
 ```
 mysql -u root -p
-CREATE USER 'partforgeuser'@'localhost' IDENTIFIED BY 'MYPARTFORGEDBPASSWORD';
+CREATE USER 'partforgeuser'@'localhost' IDENTIFIED BY 'partforgepw';
 CREATE DATABASE partforgedb;
 GRANT ALL PRIVILEGES ON partforgedb.* TO 'partforgeuser'@'localhost';
 FLUSH PRIVILEGES;
 exit
 ```
 
-##### 5. Browse to ```http://[host]/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.
-Note that if you get a 403 Forbidden message instead of the installer page, you may need to disable SELinux if you have that.  
+##### 5. Browse to ```http://[host]/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.  Here are some actions that might be needed:
+
+* Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the set the line for the date.timezone.  For example:
+```
+date.timezone = America/Los Angeles
+```
+Save and exit.
+Restart server with ```sudo systemctl restart php-fpm``` and refresh the install.php page to see the error fixed.
+
+* Fix memory_limit and post_max_size in the same way.
+
+* Missing extensions like ```gd, json, mbstring``` can be install using yum like this:
+```
+sudo yum install php-gd php-json php-mbstring
+```
+
+##### configure cron
+
+Certain maintenance tasks need to be run on a regular basis.  To enable this open the crontab editor
+```
+EDITOR=nano crontab -e
+```
+Then add the following line and save:
+```
+* * * * * /usr/bin/wget -q "http://localhost/partforge/cron/servicetasks"
+```
 
 ##### 6. When you have completed the install.php script, you are then prompted to login at ```http://[host]/partforge/``` with login id = admin, password = admin.
 
