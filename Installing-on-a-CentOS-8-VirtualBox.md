@@ -130,7 +130,9 @@ Then add the following line and save:
 * * * * * /usr/bin/wget -q "http://localhost/partforge/cron/servicetasks"
 ```
 
-### When you have completed the install.php script, you are then prompted to login at ```http://{MYIP}/partforge/``` with login id = admin, password = admin.
+### Log in
+
+When you have completed the install.php script, you are then prompted to login at ```http://{MYIP}/partforge/``` with login id = admin, password = admin.
 
 
 
