@@ -104,7 +104,9 @@ FLUSH PRIVILEGES;
 exit
 ```
 
-### Browse to ```http://{MYIP}/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.  Here are some actions that might be needed to get all green on the Server Enviroment checks:
+### Run the PartForge installer
+
+Browse to ```http://{MYIP}/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.  Here are some actions that might be needed to get all green on the Server Enviroment checks:
 
 * Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the line for the date.timezone (see https://www.php.net/manual/en/timezones.php).  For example:
 ```
