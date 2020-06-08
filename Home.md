@@ -7,3 +7,5 @@ The following pages have detailed instructions for installing PartForge on a var
 * [Install PartForge on a Centos 8 Virtualbox Image](Installing-on-a-CentOS-8-VirtualBox)
 
 * [Install PartForge on a Centos 7 Virtualbox Image](Installing-on-a-CentOS-7-VirtualBox)
+
+* [Upgrading PartForge on a Centos Virtualbox Installation](Upgrading-Partforge-on-a-CentOS-VirtualBox-Installation)
