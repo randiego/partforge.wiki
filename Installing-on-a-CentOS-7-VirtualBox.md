@@ -124,11 +124,11 @@ sudo yum install php-gd php-json php-mbstring
 
 Certain maintenance tasks need to be run on a regular basis to support notifications, new user workflow, and various database optimization tasks.  To enable this open the crontab editor
 ```
-EDITOR=nano crontab -e
+sudo EDITOR=nano crontab -e
 ```
 Then add the following line and save:
 ```
-* * * * * /usr/bin/wget -q "http://localhost/partforge/cron/servicetasks"
+* * * * * /usr/bin/wget -q -O ->> /var/www/partforge/partforge_cron.log "http://localhost/partforge/cron/servicetasks"
 ```
 
 ### Log in
