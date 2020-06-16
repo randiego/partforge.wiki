@@ -9,7 +9,6 @@ rm -r partforge/sessions
 rm -r partforge/reports
 rm -r partforge/public/documents
 rm -r partforge/public/reports
-rm partforge/public/.htaccess
 sudo cp -R partforge/*  /var/www/partforge/
 ```
 
