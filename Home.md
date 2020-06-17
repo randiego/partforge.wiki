@@ -1,4 +1,6 @@
+# Screenshot
 
+![Parts tab screen](images/parts_tab_01.PNG)
 
 # Installing PartForge
 
