@@ -71,7 +71,7 @@ sudo systemctl restart httpd
 ### Download PartForge source and put it on the server
 
 ```
-wget https://github.com/randiego/partforge/zipball/master
+wget -O master https://github.com/randiego/partforge/zipball/master
 unzip master
 cd randiego-partforge-xxxxxxx    (or whatever its called)
 sudo mv partforge /var/www
