@@ -7,8 +7,9 @@ cd randiego-partforge-xxxxxxx  (what you just unzipped)
 
 rm -r partforge/sessions
 rm -r partforge/reports
-rm -r partforge/public/documents
+rm -r partforge/documents
 rm -r partforge/public/reports
+rm -r partforge/public/install.php
 sudo cp -R partforge/*  /var/www/partforge/
 ```
 

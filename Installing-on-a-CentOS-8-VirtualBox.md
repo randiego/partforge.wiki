@@ -71,7 +71,7 @@ sudo systemctl restart httpd
 ### Download PartForge source and put it on the server
 
 ```
-wget https://github.com/randiego/partforge/zipball/master
+wget -O master https://github.com/randiego/partforge/zipball/master
 unzip master
 cd randiego-partforge-xxxxxxx    (or whatever its called)
 sudo mv partforge /var/www
@@ -80,7 +80,7 @@ This moves the source to ```/var/www``` so that the public directory is: ```/var
 ```
 cp /var/www/partforge/config-sample.php /var/www/partforge/config.php
 chmod 666 /var/www/partforge/config.php
-chmod 777 /var/www/partforge/public/documents
+chmod 777 /var/www/partforge/documents
 chmod 755 /var/www/partforge/public
 chmod 777 /var/www/partforge/sessions
 ```
