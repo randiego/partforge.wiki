@@ -1,5 +1,5 @@
 ---
-typora-copy-images-to: images
+
 ---
 
 # PartForgeLink.exe - Automatic Uploading to PartForge
@@ -7,15 +7,14 @@ typora-copy-images-to: images
 PartForgeLink.exe is a VB.NET Windows program for uploading Parts and Procedures to PartForge.  This is useful when you have an automatic test program that generates output data that needs to be associated with a specific serial number in PartForge.  It works like this:
 
 1. Suppose you have a test procedure of the form given by this Definition:
+   ![image-20201002072645135](images/image-20201002072645135.png)
    
-    ![image-20201002072645135](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201002072645135.png)
-    
     This is a test procedure that  has three fields: *hover_test*, *low_battery_test*, and *post_hover_battery_temperature*.   The procedure is linked to a Drone object through the component named *drone*.  This means that you normally create this procedure from the *drone* page.
-    
+   
     To enter this manually, you would normally go to the page for drone serial number XTD001 and select Add Flight Test from the Add New Procedure dropdown.   The input form looks like this:
-    
-    ![image-20201002073333571](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201002073333571.png)
-    
+   
+    ![image-20201002073333571](file://C:/wamp/www/partforgewiki/partforge.wiki/images/image-20201002073333571.png?lastModify=1602249572)
+   
 2. To automatically upload this Flight Test procedure instead of creating it manually, you would write and run your own script or program that creates a special XML file containing the header and field data that identifies the type of object you are creating (Flight Test), along with all the input values that would normally be entered manually. This is just a plain text file that has the extension ```.pforgex```.  Put this in the location ```[install directory]\PendingUploads\```. For example, here is a file called ```FlightTest_2020_10_02.pforgex``` that contains the same information, plus some files to upload.:
 
     ```
@@ -43,14 +42,15 @@ PartForgeLink.exe is a VB.NET Windows program for uploading Parts and Procedures
     The ```header``` element in this ```.pforgex``` file contains the value ```typeobject_id``` (=9) which matches the *Type Object ID* on the *Definition* page and indicates what type of object you are sending to PartForge.  The ```effective_date``` and ```disposition``` element are the same values as indicated in the manual input form.  The ```title``` element and value is optional.  The data section contains the values from the automated tests.  The boolean values ```hover_test``` and ```low_battery_test``` are entered as 1 or 0.  The ```comment``` element is optional, but when it is present as it is here, it will also post a comment to the newly created procedure with the indicated text. Furthermore, the optional ```fileattachment``` elements cause the indicated files to be uploaded and attached to the newly created comment.   This is a common structure for an automated test results where an object is created in PartForge with structured fields stored directly in the procedure  object, and support data (graphs, documents, photos, etc) attached to an associated comment.
     
 3. Once the ```.pforgex``` file is written, you launch the ```PartForgeLink.exe``` program either manually, or have your script do it automatically.  This looks in the ```[install directory]\PendingUploads\``` directory for  any```.pforgex``` files and if any are found, asks if you would like to send them to PartForge.  This process is interactive as it requires the operator to log in with their credentials.
-    ![image-20201008061635921](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201008061635921.png)
-    ![image-20201008061951976](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201008061951976.png)
-
+    
+    ![image-20201008061635921](images/image-20201008061635921.png)
+![image-20201008061951976](images/image-20201008061951976.png)
+    
 4. Once the data is sent to the PartForge, the ```.pforgex``` files are prefixed with the current timestamp and moved to the ```[install directory]\CompletedUploads\``` directory.  You are then asked if you would like to open the newly created procedure (or part) in a browser.
-    ![image-20201008062647644](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201008062647644.png)
+    ![image-20201008062647644](images/image-20201008062647644.png)
 
 5. If you click yes and log in you can see the results from the upload:
-    ![image-20201008062908295](C:\wamp\www\partforgewiki\partforge.wiki\images\image-20201008062908295.png)
+    ![image-20201008062908295](images/image-20201008062908295.png)
 
 ## Format Notes
 
