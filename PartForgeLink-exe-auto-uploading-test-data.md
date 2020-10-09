@@ -4,16 +4,32 @@
 
 # PartForgeLink.exe - Automatic Uploading to PartForge
 
-PartForgeLink.exe is a VB.NET Windows program for uploading Parts and Procedures to PartForge.  This is useful when you have an automatic test program that generates output data that needs to be associated with a specific serial number in PartForge.  It works like this:
+```PartForgeLink.exe``` is a VB.NET Windows program for uploading Parts and Procedures to PartForge.  This is useful when you have an automatic test program that generates output data that needs to be associated with a specific serial number in PartForge.  
+
+## Building and Deploying PartForgeLink
+
+PartForgeLink is built with Visual Studio Community 2017. Later versions should work too.  The  project is bundled with the PartForge repository and appears in the ```PartForgeLink``` directory.  The project includes a built version of ```PartForgeLink.exe``` in the location ```PartForgeLink\VBNETProject\bin\Release``` which you can use directly as the ```[install directory]``` referenced in the following section.  To build the project yourself, download Visual Studio Community 2017, open the project file ```PartForgeLink.vbproj``` and build the Release version (select Release on the tool bar, then build).  This  will create or update the files ```PartForgeLink.exe``` and ```PartForgeLink.ini``` in the ```PartForgeLink\VBNETProject\bin\Release``` folder.  
+
+You must tell PartForgeLink where your PartForge server location is by editing  ```[install directory]\PartForgeLink.ini``` and setting this  entry:
+
+```
+PartForgeLoginUrl=http://localhost/partforge/user/login?table=user
+```
+
+This is the URL in the address bar of your browser when you go to the login page.
+
+## PartForgeLink Usage
+
+PartForgeLink works like this:
 
 1. Suppose you have a test procedure of the form given by this Definition:
    ![image-20201002072645135](images/image-20201002072645135.png)
    
-    This is a test procedure that  has three fields: *hover_test*, *low_battery_test*, and *post_hover_battery_temperature*.   The procedure is linked to a Drone object through the component named *drone*.  This means that you normally create this procedure from the *drone* page.
+   This is a test procedure that  has three fields: *hover_test*, *low_battery_test*, and *post_hover_battery_temperature*.   The procedure is linked to a Drone object through the component named *drone*.  This means that you normally create this procedure from the *drone* page.
    
-    To enter this manually, you would normally go to the page for drone serial number XTD001 and select Add Flight Test from the Add New Procedure dropdown.   The input form looks like this:
+   To enter this manually, you would normally go to the page for drone serial number XTD001 and select Add Flight Test from the Add New Procedure dropdown.   The input form looks like this:
    
-    ![image-20201002073333571](file://C:/wamp/www/partforgewiki/partforge.wiki/images/image-20201002073333571.png?lastModify=1602249572)
+    ![image-20201002073333571](images/image-20201002073333571.png)
    
 2. To automatically upload this Flight Test procedure instead of creating it manually, you would write and run your own script or program that creates a special XML file containing the header and field data that identifies the type of object you are creating (Flight Test), along with all the input values that would normally be entered manually. This is just a plain text file that has the extension ```.pforgex```.  Put this in the location ```[install directory]\PendingUploads\```. For example, here is a file called ```FlightTest_2020_10_02.pforgex``` that contains the same information, plus some files to upload.:
 
@@ -41,8 +57,8 @@ PartForgeLink.exe is a VB.NET Windows program for uploading Parts and Procedures
     ```
     The ```header``` element in this ```.pforgex``` file contains the value ```typeobject_id``` (=9) which matches the *Type Object ID* on the *Definition* page and indicates what type of object you are sending to PartForge.  The ```effective_date``` and ```disposition``` element are the same values as indicated in the manual input form.  The ```title``` element and value is optional.  The data section contains the values from the automated tests.  The boolean values ```hover_test``` and ```low_battery_test``` are entered as 1 or 0.  The ```comment``` element is optional, but when it is present as it is here, it will also post a comment to the newly created procedure with the indicated text. Furthermore, the optional ```fileattachment``` elements cause the indicated files to be uploaded and attached to the newly created comment.   This is a common structure for an automated test results where an object is created in PartForge with structured fields stored directly in the procedure  object, and support data (graphs, documents, photos, etc) attached to an associated comment.
     
-3. Once the ```.pforgex``` file is written, you launch the ```PartForgeLink.exe``` program either manually, or have your script do it automatically.  This looks in the ```[install directory]\PendingUploads\``` directory for  any```.pforgex``` files and if any are found, asks if you would like to send them to PartForge.  This process is interactive as it requires the operator to log in with their credentials.
-    
+3. Once the ```.pforgex``` file is written, you launch ```PartForgeLink.exe``` either manually, or have your script do it automatically.  This looks in the ```[install directory]\PendingUploads\``` directory for  any```.pforgex``` files and if any are found, asks if you would like to send them to PartForge.  This process is interactive as it requires the operator to log in with their credentials.
+   
     ![image-20201008061635921](images/image-20201008061635921.png)
 ![image-20201008061951976](images/image-20201008061951976.png)
     
@@ -52,24 +68,14 @@ PartForgeLink.exe is a VB.NET Windows program for uploading Parts and Procedures
 5. If you click yes and log in you can see the results from the upload:
     ![image-20201008062908295](images/image-20201008062908295.png)
 
-## Format Notes
-
-- Note that the date/time formats are flexible and only require that .NET DataTime.TryParse and php strtotime() understand it.  For example, ```12/18/2013 14:13:01.2345``` works too.
-- Fields that contain general text, like the comment text field ```<text><![CDATA[Pumping Curve Result Files.]]></text>```, usually need to be enclosed (as shown) in the standard XML "character data" wrapper.  In this case you prefix your text with "```<![CDATA[```" and end it with "```]]>```".  (In fact, bracketing the field values with "```<![CDATA[```" and end it with "```]]>```" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
-
 ## Comments about the Workflow
 
 While PartForgeLink can be used to create new Part objects with new serial numbers, it is much more common to use PartForgeLink to creating new Procedure objects for existing Parts.   The assumption is that Parts get into the system via manual means: for example a person that assembled the Part enters it, or a person receiving a purchased Part enters it. 
 
-## Building and Deploying PartForgeLink
-PartForgeLink is a VB.net program built with Visual Studio Community 2017. Later versions should work too.  Download the project then open the project file ```PartForgeLink.vbproj``` file and build the Release version (select Release on the tool bar, then build).  This  will place the files ```PartForgeLink.exe``` and ```PartForgeLink.ini``` in the ```PartForgeLink\VBNETProject\bin\Release``` folder.  In the overview above, this is the  ```[install directory]``` location.
+## Format Notes
 
-You must indicate the location of your PartForge location by editing  ```[install directory]\PartForgeLink.ini``` and setting this  entry:
-
-```
-PartForgeLoginUrl=http://localhost/partforge/user/login?table=user
-```
-This is the URL in the address bar of your browser when you go to the login page.
+- Note that the date/time formats are flexible and only require that .NET DataTime.TryParse and php strtotime() understand it.  For example, ```12/18/2013 14:13:01.2345``` works too.
+- Fields that contain general text, like the comment text field ```<text><![CDATA[Pumping Curve Result Files.]]></text>```, usually need to be enclosed (as shown) in the standard XML "character data" wrapper.  In this case you prefix your text with "```<![CDATA[```" and end it with "```]]>```".  (In fact, bracketing the field values with "```<![CDATA[```" and end it with "```]]>```" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
 
 ## Optional: Locking and Adding Custom Error Messages to Uploaded Fields
 
