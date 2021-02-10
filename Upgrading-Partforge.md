@@ -43,7 +43,8 @@ This should overwrite all the source files except for the config.php files.  Be 
        Copy-Item $base"\*" -Destination $partforgeloc -Recurse -force
        $unzipped | Remove-Item -Recurse
        Write-Output "done."
-   } else {
+   } 
+   else {
    	Write-Output "This command is not located in a valid PartForge source location"
    }
    ```
