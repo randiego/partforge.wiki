@@ -1,8 +1,12 @@
+This documentation is barely started but I will post below what I do have in the hopes it will get you unstuck.
+
+--Randy 
+
 # Screenshot
 
 ![Parts tab screen](images/parts_tab_01.PNG)
 
-# Installing PartForge
+# Installing and Updating PartForge
 
 The following pages have detailed instructions for installing PartForge on a variety of system.
 
@@ -12,4 +16,15 @@ The following pages have detailed instructions for installing PartForge on a var
 
 * [Install PartForge on a Windows](Installing-on-Windows)
 
-* [Upgrading PartForge on a Centos Virtualbox Installation](Upgrading-Partforge-on-a-CentOS-VirtualBox-Installation)
+* [Upgrading PartForge](Upgrading-Partforge)
+  - Upgrading on CentOS VirtualBox Installation
+  - Upgrading on a Windows Server
+
+# Using PartForge
+
+* [Getting Data Into PartForge](Getting-data-into-partforge)
+  * Directly Entering Data Into Forms
+  * Entering Form Data with a USB Input Device
+  * Fetching Data into Input Fields from an External Program using Flask
+  * PartForgeLink.exe - Automatic Uploading to PartForge
+

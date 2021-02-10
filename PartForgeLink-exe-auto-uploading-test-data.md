@@ -2,11 +2,33 @@
 
 ---
 
-# PartForgeLink.exe - Automatic Uploading to PartForge
+# Getting Data Into PartForge
+
+There are any ways to get data into PartForge.  This reflects the many different workflows that exist in a manufacturing organization.  In this section we look at some of the techniques, ranging from simply entering the same type of data over and over again at a dedicated terminal to fully automated uploads without logging in.
+
+## Directly Entering Data Into Forms
+
+This is probably the most common way to enter data.  A user simply logs in and clicks on either the Parts or the Procedures link at the top and then locates the part type and clicks New.   The user fills in a form and clicks Save New.
+
+A variation on this is the dedicated data entry station that is meant to be communal.  For example, if there is test station that is used by many people during the day to enter data that you might normally use a log book for, then you can setup a PartForge user type of **DataTerminal**.   This type of user can be configured to only interact with a small subset of Parts and Procedures.  The terminal is logged in with a communal username and password and normally stays logged-in continuously.  When you enter data, you are asked to select your user ID (honor system) from a dropdown. 
+
+## Entering Form Data with USB Input Tool
+
+Some measurement products like micrometers can be purchased with a USB cable that plugs into a PC and behaves like a keyboard input device.  At the push of a footswitch or button, such a device can virtually type a number followed by the Enter key for each measurement.  This type of data entry can be done by designing your PartForge form definition to have consecutive input fields for the data items you need to enter.  A user would manually select New to open a new input form, position the cursor in the first receiving field, then as the footswitch or button is pressed, the number is entered into the field and the virtual Enter key press advances the focus to the next field.  For an example of this, do a web search for "Mitutoyo USB Input Tool."
+
+## Fetching Data directly into an Input Form From a Webservice or External Program
+
+With this technique, the operator manually creates a new Part or Procedure from within PartForge, but for some of the fields, they click a button or link which gets data from an external source and inserts the returned data directly into the edit fields. This may be appropriate if data comes from multiple sources and takes only a few seconds to acquire and the acquisition process or more interactive.
+
+
+
+## PartForgeLink.exe - Automatic Uploading to PartForge
+
+Sometimes it is best to fully automate uploading of complex Parts and Procedures rather than entering the data through an input form.  This approach is especially useful when a time-consuming Procedure has complex analyses and dozens of numbers associated with it, as well as files, graphics, or photos you want to upload.
 
 ```PartForgeLink.exe``` is a VB.NET Windows program for uploading Parts and Procedures to PartForge.  This is useful when you have an automatic test program that generates output data that needs to be associated with a specific serial number in PartForge.  
 
-## Building and Deploying PartForgeLink
+### Building and Deploying PartForgeLink
 
 PartForgeLink is built with Visual Studio Community 2017. Later versions should work too.  The  project is bundled with the PartForge repository and appears in the ```PartForgeLink``` directory.  The project includes a built version of ```PartForgeLink.exe``` in the location ```PartForgeLink\VBNETProject\bin\Release``` which you can use directly as the ```[install directory]``` referenced in the following section.  To build the project yourself, download Visual Studio Community 2017, open the project file ```PartForgeLink.vbproj``` and build the Release version (select Release on the tool bar, then build).  This  will create or update the files ```PartForgeLink.exe``` and ```PartForgeLink.ini``` in the ```PartForgeLink\VBNETProject\bin\Release``` folder.  
 
@@ -18,7 +40,7 @@ PartForgeLoginUrl=http://localhost/partforge/user/login?table=user
 
 This is the URL in the address bar of your browser when you go to the login page.
 
-## PartForgeLink Usage
+### PartForgeLink Usage
 
 PartForgeLink works like this:
 
@@ -68,16 +90,16 @@ PartForgeLink works like this:
 5. If you click yes and log in you can see the results from the upload:
     ![image-20201008062908295](images/image-20201008062908295.png)
 
-## Comments about the Workflow
+### Comments about the Workflow
 
 While PartForgeLink can be used to create new Part objects with new serial numbers, it is much more common to use PartForgeLink to creating new Procedure objects for existing Parts.   The assumption is that Parts get into the system via manual means: for example a person that assembled the Part enters it, or a person receiving a purchased Part enters it. 
 
-## Format Notes
+### Format Notes
 
 - Note that the date/time formats are flexible and only require that .NET DataTime.TryParse and php strtotime() understand it.  For example, ```12/18/2013 14:13:01.2345``` works too.
 - Fields that contain general text, like the comment text field ```<text><![CDATA[Pumping Curve Result Files.]]></text>```, usually need to be enclosed (as shown) in the standard XML "character data" wrapper.  In this case you prefix your text with "```<![CDATA[```" and end it with "```]]>```".  (In fact, bracketing the field values with "```<![CDATA[```" and end it with "```]]>```" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
 
-## Optional: Locking and Adding Custom Error Messages to Uploaded Fields
+### Optional: Locking and Adding Custom Error Messages to Uploaded Fields
 
 The definition entries for fields in PartForge allow *maximum*, *minimum*, and *required* attributes that automatically generate validation messages when a value is outside range or missing when required.  When data is automatically uploaded using PartForgeLink.exe, it is sometimes better for the uploading program to make it's own decisions about whether a value is good or not.  (For example pass/fail criteria might not be a simple minimum or maximum value that never changes.)  Also it may be desirable to lock some upload fields to prevent further tampering.
 
