@@ -45,7 +45,7 @@ This should overwrite all the source files except for the config.php files.  Be 
        Write-Output "done."
    } 
    else {
-   	Write-Output "This command is not located in a valid PartForge source location"
+       Write-Output "This command is not located in a valid PartForge source location"
    }
    ```
 
