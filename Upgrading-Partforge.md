@@ -1,21 +1,46 @@
+# Upgrading PartForge
+
+The following procedures will overwrite all the source files in your PartForge installation except for the config.php files.  The source is the absolute latest version.  Be sure to logout of PartForge when you do this.  If the update involves any changes to the database, a notice and a prompt to perform an automatic upgrade will appear when you return to the login page.
+
 ## Upgrading on CentOS VirtualBox Installation
 
-To upgrade an installation with the latest PartForge source master, do the following:
+1. Create a new file called ```upgrade_partforge.sh``` inside your PartForge installation directory.  This is the directory with your config.php file.  Copy the following bash script into it:
 
-```
-wget -O master https://github.com/randiego/partforge/zipball/master
-unzip master
-cd randiego-partforge-xxxxxxx  (what you just unzipped)
+   ```bash
+   #!/bin/sh
+   
+   CONTROLLERDIR="./application/controllers"
+   
+   if [ -d "$CONTROLLERDIR" ]; then
+       source="https://github.com/randiego/partforge/zipball/master"
+       tmpzip=$(mktemp)
+       echo "Downloading from ${source} to ${tmpzip}"
+       wget -O "${tmpzip}" "$source"
+       unzipped=$(mktemp -d)
+       echo "Extracting to ${unzipped}"
+       unzip "$tmpzip" -d "$unzipped"
+       base=$unzipped/randiego-*/partforge/
+       rm -r $base/sessions
+       rm -r $base/reports
+       rm -r $base/documents
+       rm -r $base/public/reports
+       rm -r $base/public/install.php
+       partforgeloc=$(pwd)
+       echo "Copy to PartForge directory $partforgeloc"
+       sudo cp -R $base/*  $partforgeloc
+       sudo rm $unzipped -R
+       sudo rm $tmpzip
+       echo "Done."
+   else
+       echo "This script is not located in a valid PartForge source location."
+   fi
+   ```
 
-rm -r partforge/sessions
-rm -r partforge/reports
-rm -r partforge/documents
-rm -r partforge/public/reports
-rm -r partforge/public/install.php
-sudo cp -R partforge/*  /var/www/partforge/
-```
+2. cd to your PartForge directory and issue the shell command:
 
-This should overwrite all the source files except for the config.php files.  Be sure to logout of PartForge when you do this.  If the update involves any changes to the database, a notice and a prompt to perform an automatic upgrade will appear when you return to the login page.
+   ```
+   /bin/sh upgrade_partforge.sh
+   ```
 
 ## Upgrading on a Windows Server Using PowerShell
 
