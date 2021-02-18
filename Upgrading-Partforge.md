@@ -65,7 +65,7 @@ The following procedures will overwrite all the source files in your PartForge i
        Remove-Item $base"\public\install.php" -Recurse
        $partforgeloc = pwd
        Write-Output "Copy to PartForge directory $partforgeloc" 
-       Copy-Item $base"\*" -Destination $partforgeloc -Recurse -force
+       Copy-Item $base"\*" -Destination $partforgeloc -Recurse -Force
        $unzipped | Remove-Item -Recurse
        Write-Output "done."
    } 
@@ -74,12 +74,10 @@ The following procedures will overwrite all the source files in your PartForge i
    }
    ```
 
-2. Then create the file ```upgrade_partforge.bat``` in the same location with the contents:
+2. Open a command window as administrator (windows key, start typing "command", then right click on the popup search result, Run as Administrator).
+
+3. cd to your PartForge installation directory and issue the command:
 
    ```
    powershell -ExecutionPolicy ByPass -File upgrade_partforge.ps1
-   pause
    ```
-
-3. Run this batch file.
-
