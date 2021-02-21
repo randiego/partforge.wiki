@@ -58,7 +58,7 @@ mysql -u root -p
 select @@sql_mode;
 exit
 ```
-Make sure you do NOT see the value ONLY_FULL_GROUP_BY in the displayed value for ```sql_mode```.  If this value is present, you will need to edit the ```/etc/my.cnf``` to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart.  Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY option.
+Make sure you do NOT see the value ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE in the displayed value for ```sql_mode```.  If these values are present, you will need to edit the ```/etc/my.cnf``` to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart.  Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE options.
 
 ### Install PHP
 
