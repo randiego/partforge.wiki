@@ -47,6 +47,7 @@ The following procedures will overwrite all the source files in your PartForge i
 1. Create a new file called ```upgrade_partforge.ps1``` inside your PartForge installation directory.  This is the directory with your config.php file.  Copy the following PowerShell script into it:
 
    ```powershell
+   #Requires -RunAsAdministrator
    $right_place = Test-Path -Path ".\application\controllers"
    if ($right_place) {
        $source = "https://github.com/randiego/partforge/archive/master.zip"
