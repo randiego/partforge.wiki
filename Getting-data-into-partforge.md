@@ -2,8 +2,6 @@
 
 ---
 
-# Getting Data Into PartForge
-
 There are many ways to get data into PartForge.  This reflects the many different workflows that exist in a manufacturing organization.  In this section we look at some of the techniques, ranging from simply entering the same type of data over and over again at a dedicated terminal to fully automated uploads without logging in.
 
 ## Directly Entering Data Into Forms
@@ -253,3 +251,16 @@ This example uses the special field that contains a  [json](http://en.wikipedia.
 
 Note that dictionary overrides are stored permanently in the uploaded record and cannot be changed once uploaded.
 
+## Import from CSV
+
+For admin users, you can bulk import data from a Comma-separated Values (CSV) file. This is useful if you have records in a spreadsheet that you want to import as one object per row.  It is also useful for bulk changes where you export to a spreadsheet, make your changes to all the records using Excel, then  Import from CSV using the ReplaceFields action. 
+
+It is recommended to do test imports with only one or two records before attempting to import a large number of records.  If something goes wrong, it will be much easier to clean up if you only need to delete one or two objects.
+
+1. From the Parts or Procedures tab, click Import from CSV and read the instructions.  You will be asked to prepare a CSV file in a specific format.
+2. After creating your file and selecting it from the Import from CSV page, click Upload and Preview.
+3. At the top of the next page, select the type of object you are importing using the drop-down. 
+4. Each column in the table represents a column in your CSV file.  The drop-down selector for each column contains a list of field names in your PartForge definition for the object type you selected at the top of the page.  For each column you want to import, select the destination field using these drop downs.   Assign only the ones you want to import.
+5. If you do not assign a column to the IMPORT_ACTION field, then it is assumed that the action is NewObject which creates one new PartForge object per row in your CSV file.  With the ReplaceFields action, each column you identify will replace the value in the PartForge object that is identified by the itemversion_id.  The NewVersion action also updates the values for a given object in PartForge, but creates a new version of the object.
+6. Pay attention to the messages in the left-most column (Import Messages) for any instructions. Don't attempt to import until this messages column is empty. For example, with the NewObject  action, you normally need to at least identify a column with the date and another with the item_serial_number.
+7. Click Import Now to complete the import.
