@@ -1,7 +1,3 @@
----
-
----
-
 There are many ways to get data into PartForge.  This reflects the many different workflows that exist in a manufacturing organization.  In this section we look at some of the techniques, ranging from simply entering the same type of data over and over again at a dedicated terminal to fully automated uploads without logging in.
 
 ## Directly Entering Data Into Forms
