@@ -17,8 +17,8 @@ The following pages have detailed instructions for installing PartForge on a var
 * [Install PartForge on a Windows](Installing-on-Windows)
 
 * [Upgrading PartForge](Upgrading-Partforge)
-  - Upgrading on CentOS VirtualBox Installation
-  - Upgrading on a Windows Server
+  - [Upgrading on CentOS VirtualBox Installation](Upgrading-Partforge#upgrading-on-centos-virtualbox-installation)
+  - [Upgrading on a Windows Server](Upgrading-Partforge#upgrading-on-a-windows-server-using-powershell)
 
 # Using PartForge
 
