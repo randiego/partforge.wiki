@@ -34,7 +34,7 @@ When you browse to your organization's PartForge page, you are shown a login pag
 
 ![image-20210806222314243](images/image-20210806222314243.png)
 
-If you don't yet have an account, the click the button to register.  You will be asked to enter your name and create a username and password.  You also need to enter a valid email address that you have access to at work (ideally).
+If you don't yet have an account, then click the button to register.  You will be asked to enter your name and create a username and password.  You also need to enter a valid email address that you have access to at work (ideally).
 
 ![image-20210803075454278](images/image-20210803075454278.png)
 
