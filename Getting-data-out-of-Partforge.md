@@ -1,10 +1,10 @@
 # Getting Data out of PartForge
 
-PartForge organizes Part and Procedure data in a way that  allows you to quickly browse data at all levels of  a product structure.  Powerful techniques include using the Parts or Procedures tabs with the Show Procedure Results and Show All Fields checkboxes selected.  This lets you see all the fields for a specific part or procedure, which fields are out of range, what procedures have been performed and which ones passed and so on.  However, there are times when you need a deeper analysis which requires extracting data from PartForge.
+PartForge organizes Part and Procedure data in a way that  allows you to quickly browse data at all levels of  a product structure. Powerful techniques include using the Parts or Procedures tabs with the Show Procedure Results and Show All Fields checkboxes selected. This lets you see all the fields for a specific part or procedure, which fields are out of range, what procedures have been performed and which ones passed and so on. However, there are times when you need a deeper analysis which requires extracting data from PartForge.
 
 ## Exporting to Spreadsheets
 
-The simplest way to get data out of PartForge is to use the Save to Spreadsheet button at the top of both the Parts tab and the Procedures tab.  The Save to Spreadsheet button only appears when you have a single type selected in the "Showing:" dropdown.
+The simplest way to get data out of PartForge is to use the Save to Spreadsheet button at the top of both the Parts tab and the Procedures tab. The Save to Spreadsheet button only appears when you have a single type selected in the "Showing:" dropdown.
 
 ![image-20210903080000760](images/image-20210903080000760.png)
 
@@ -12,7 +12,7 @@ After clicking Save to Spreadsheet, you get an option to view two different spre
 
 ![image-20210902080527929](images/image-20210902080527929.png)
 
-* The first link (`ExportCurrentItemVersions.csv`) contains only the most recent version of the Parts you are exporting.  So if there are two Parts, you will have two rows.
+* The first link (`ExportCurrentItemVersions.csv`) contains only the most recent version of the Parts you are exporting. So if there are two Parts, you will have two rows.
 * the  second link (`ExportAllItemVersions.csv`) contain all past and present version with one version per row.
 
 If you click on a link to open the csv file, there are columns for each of the fields in the Part definitions, but there are also fields from the first level of components in each Part. For the example above, here are some of the columns:
@@ -33,7 +33,7 @@ If you click on a link to open the csv file, there are columns for each of the f
   * **itemversion_id**: The Item Version ID (see [Versions and History](Guide-for-Engineers-Definition-Authors#versions-and-history) )
   * **typeversion_id**: The Type Version ID (see the Type Version number explanaion in [The Definition View Page](Guide-for-Engineers-Definition-Authors#the-definition-view-page))
 * Component Fields like
-  * **Camera(to/1)**: This column contains the Serial Number of the camera component.  The "to/1" means that the type object ID of the component is 1.
+  * **Camera(to/1)**: This column contains the Serial Number of the camera component. The "to/1" means that the type object ID of the component is 1.
   * **camera(to/1)->Manufacturer Serial Number**: The arrow notation "->" has the component name to the left and the field withing that component on the right.
   * **camera(to/1)->Revision**: The Revision Dictionary item in the Part pointed  to by the camera component.
 * Procedure Results (if the Show Procedure Results box was checked) like
@@ -44,12 +44,12 @@ If you click on a link to open the csv file, there are columns for each of the f
 If your system administrator has enabled the API by setting the `enable_open_api` configuration parameter (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)), you can use web calls from Python or other programs to retrieve [JSON](https://en.wikipedia.org/wiki/JSON) strings containing most of the viewable content in PartForge. This  is an important feature for many automation tasks like:
 
 * Performing a deep analysis of existing data in PartForge that involves traversing relationships between Parts.
-* Helping an automated test script build a list of valid serial numbers and other values for edit checking user input.  You can retrieve a list of all the serial numbers for a given type and use the list to check if the technician entered a valid serial number.
+* Helping an automated test script build a list of valid serial numbers and other values for edit checking user input. You can retrieve a list of all the serial numbers for a given type and use the list to check if the technician entered a valid serial number.
 * Having an automated test get it's valid Pass criteria for field values by extracting minimum and maximum values from the PartForge dictionary.
 * Preparing a PDF Test books by programatically downloading PDFs of Parts and Procedures.
 * Using an automated script to search PartForge for all the requires tests needed to ship a product and making sure they all passed.
 
-To use the API calls using the documentation in this section you have to replace `http://[PartForgeBaseUrl]` with the Base URL from your own installation of PartForge. To know what your Base URL is, go to the Parts tab.  The Base URL is the part of the address up to just before `/struct/itemlistview`. So, if you want to make the API call `http://[PartForgeBaseUrl]/api/getusers` to get a list of user IDs, replace `/struct/itemlistview` and everything to the right in your address bar with `/api/getusers`.
+To use the API calls using the documentation in this section you have to replace `http://[PartForgeBaseUrl]` with the Base URL from your own installation of PartForge. To know what your Base URL is, go to the Parts tab. The Base URL is the part of the address up to just before `/struct/itemlistview`. So, if you want to make the API call `http://[PartForgeBaseUrl]/api/getusers` to get a list of user IDs, replace `/struct/itemlistview` and everything to the right in your address bar with `/api/getusers`.
 
 
 ### Get Serial Numbers

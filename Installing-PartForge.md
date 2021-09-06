@@ -1,10 +1,10 @@
 # Installing PartForge
 
-PartForge requires a modern version of PHP, MariaDB/MySQL, and the Apache webserver.  This means it can be hosted on any modern desktop or server machine.  This chapter gives detailed step-by-step instructions for installing PartForge on both Windows and the Centos 8 Linux distribution.
+PartForge requires a modern version of PHP, MariaDB/MySQL, and the Apache webserver. This means it can be hosted on any modern desktop or server machine. This chapter gives detailed step-by-step instructions for installing PartForge on both Windows and the Centos 8 Linux distribution.
 
 ## Security Considerations
 
-Before installing PartForge, you should consider the security implications.  PartForge is intended for use inside a trusted network (an intranet). It has an API that is not password protected. It is protected only by virtue of having no web GUI and by the fact that the API is primarily meant for viewing existing data and adding Parts and Procedures, but not changing existing Parts and Procedures. If it does need to appear on an internet-facing server, you should disable the API using the `enable_open_api` parameter (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)).
+Before installing PartForge, you should consider the security implications. PartForge is intended for use inside a trusted network (an intranet). It has an API that is not password protected. It is protected only by virtue of having no web GUI and by the fact that the API is primarily meant for viewing existing data and adding Parts and Procedures, but not changing existing Parts and Procedures. If it does need to appear on an internet-facing server, you should disable the API using the `enable_open_api` parameter (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)).
 
 ## Installing PartForge on Windows
 
@@ -19,7 +19,7 @@ The following installation instructions are for Windows Server 2019 with the fol
 
 Go to  https://www.wampserver.com/en/ and download and install the 64 bit installer.
 
-We want to use MariaDB on the standard port (3306), so we first need to remove MySQL inside wampserver because it's using this port.  Right click the WAMP icon in the tool tray to access this menu.  Unselect "Allow MySQL"
+We want to use MariaDB on the standard port (3306), so we first need to remove MySQL inside wampserver because it's using this port. Right click the WAMP icon in the tool tray to access this menu. Unselect "Allow MySQL"
 
 ![Unselect Allow MySql](images/windows-install-1.PNG)
 
@@ -27,7 +27,7 @@ Change the port for MariaDB to 3306:
 
 ![Changing Port for MariaDB](images/windows-install-2.PNG)
 
-To to make sure Apache and MariaDB automatically run on server restart, you should set service to start automatically.  See https://stackoverflow.com/questions/13761340/have-wamp-start-automatically-upon-windows-start-up-without-logging-on-or-any-u
+To to make sure Apache and MariaDB automatically run on server restart, you should set service to start automatically. See https://stackoverflow.com/questions/13761340/have-wamp-start-automatically-upon-windows-start-up-without-logging-on-or-any-u
 
 ### Install the Source for PartForge
 
@@ -61,9 +61,9 @@ Be sure to keep the original Alias line and Directory start and close tags.
 
 ### Create the Database and User using phpMyAdmin
 
-Launch phpMyAdmin from the WAMP popup menu.  Log in with username "root" and blank password (the default for a new installation).
+Launch phpMyAdmin from the WAMP popup menu. Log in with username "root" and blank password (the default for a new installation).
 
-Select the Users tab and click Add user.  Next define the user and host and set a password.   Also select Create database with same name and grant all priveleges.
+Select the Users tab and click Add user. Next define the user and host and set a password. Also select Create database with same name and grant all priveleges.
 
 ![Add User and Database](images/windows-install-6.PNG)
 
@@ -73,11 +73,11 @@ Finally click Add user.
 
 Run the install script here: http://localhost/partforge/install.php
 
-The installer may warn about settings and missing php extensions.  For example:
+The installer may warn about settings and missing php extensions. For example:
 
 ![Server Environment](images/windows-install-8.PNG)
 
-To fix settings use the WAMP popup to edit the php.ini file.  If there are extensions missing, you should be able to activate them from the WAMP menu item for PHP extensions.
+To fix settings use the WAMP popup to edit the php.ini file. If there are extensions missing, you should be able to activate them from the WAMP menu item for PHP extensions.
 
 On the next page of the installer you enter the parameters for the database and user you just created:
 
@@ -91,7 +91,7 @@ All these parameters can be changed later by editing the /partforge/config.php f
 
 ### Configure the Mailer
 
-In order to receive change notifications for parts and procedures and to handle user account requests, you need to identify an SMTP mail server.   To do this, edit `/partforge/config.php` (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)) and uncomment and define the parameters for `phpmailer_host` and `phpmailer_port`.  For the mailer host, enter the name (or IP address) of your SMTP server:
+In order to receive change notifications for parts and procedures and to handle user account requests, you need to identify an SMTP mail server. To do this, edit `/partforge/config.php` (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)) and uncomment and define the parameters for `phpmailer_host` and `phpmailer_port`. For the mailer host, enter the name (or IP address) of your SMTP server:
 
 ![Define SMTP Server Address](images/windows-install-11.PNG)
 
@@ -101,7 +101,7 @@ If needed, open port 25 on the server firewall.
 
 For access from other computers on the network, you should have your system administrator define a name (example, SERVERNAME) for the server on the network so that the PartForge installation can be accessed as: http://SERVERNAME/partforge.
 
-If PartForge is the only application running on the server, you might find it convenient to automatically redirect any traffic from the server root to the PartForge installation.  Do this by creating a file called `index.php` and place it in the document root (`c:\wamp64\www\`).  The file contains the three lines:
+If PartForge is the only application running on the server, you might find it convenient to automatically redirect any traffic from the server root to the PartForge installation. Do this by creating a file called `index.php` and place it in the document root (`c:\wamp64\www\`). The file contains the three lines:
 ```
 <?php
 header("Location: http://SERVERNAME/partforge");
@@ -110,12 +110,12 @@ exit;
 
 ### Setup Task Scheduler
 
-For proper handling of automatic email notifications as well as other housekeeping activities, you need to setup a scheduled task in Windows to run the `cron/servicetasks` process.  You can use the `curl` command in the Actions tab in Windows Task Scheduler:
+For proper handling of automatic email notifications as well as other housekeeping activities, you need to setup a scheduled task in Windows to run the `cron/servicetasks` process. You can use the `curl` command in the Actions tab in Windows Task Scheduler:
 ```
 curl http://SERVERNAME/partforge/cron/servicetasks
 ```
 
-The trigger should be set up to fire once a minute.  One way to do this is by selecting a Daily trigger in the appropriate dialog in the Task Scheduler, then under Advanced Setting: "Repeat task every 1 minute" for a duration of 1 day.  (Tip: If the selector only offers "5 minutes", you can type in a "1".)
+The trigger should be set up to fire once a minute. One way to do this is by selecting a Daily trigger in the appropriate dialog in the Task Scheduler, then under Advanced Setting: "Repeat task every 1 minute" for a duration of 1 day. (Tip: If the selector only offers "5 minutes", you can type in a "1".)
 
 ## Installing PartForge on Centos 8
 
@@ -137,7 +137,7 @@ Start the image to boot the virtual machine.
 
 ### Log in to the VM
 
-Once the VM is running, you can log in using the indicated username and password.  You can log in from the console that pops up, or note the displayed IP address on the welcome message on the console and then use a terminal program (On Windows: https://www.putty.org/) to SSH to the IP address of the VM. If you can't find the IP address (probably something like 192.168.n.n), log in to the console and run ```ifconfig```.
+Once the VM is running, you can log in using the indicated username and password. You can log in from the console that pops up, or note the displayed IP address on the welcome message on the console and then use a terminal program (On Windows: https://www.putty.org/) to SSH to the IP address of the VM. If you can't find the IP address (probably something like 192.168.n.n), log in to the console and run ```ifconfig```.
 
 Once you are logged-in make sure you have the text editor nano and utility wget using ```sudo yum install nano wget```.
 
@@ -155,7 +155,7 @@ sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --reload
 ```
 
-Open a web browser and navigate to the same IP address as above.  You should see the Apache server test page.
+Open a web browser and navigate to the same IP address as above. You should see the Apache server test page.
 
 #### Relax the SELinux security settings
 
@@ -179,9 +179,9 @@ sudo systemctl enable --now mariadb
 sudo mysql_secure_installation
 ```
 
-The last command will walk you through a wizard to secure the installation of MariaDB.  Set a root password (e.g., "admin") and follow other recommendations.
+The last command will walk you through a wizard to secure the installation of MariaDB. Set a root password (e.g., "admin") and follow other recommendations.
 
-Now we need to make sure mariadb is configured properly for PartForge.  Use the command line as follows to view the sql_mode parameter:
+Now we need to make sure mariadb is configured properly for PartForge. Use the command line as follows to view the sql_mode parameter:
 
 ```
 mysql -u root -p
@@ -189,7 +189,7 @@ select @@sql_mode;
 exit
 ```
 
-Make sure you do NOT see the value ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE in the displayed value for ```sql_mode```.  If these values are present, you will need to edit the ```/etc/my.cnf``` to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart.  Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE options.
+Make sure you do NOT see the value ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE in the displayed value for ```sql_mode```. If these values are present, you will need to edit the ```/etc/my.cnf``` to add a new mode string to the [mysqld] section then "sudo systemctl restart mysqld" to restart. Do not proceed until the select statement gives you the sql_mode without the ONLY_FULL_GROUP_BY or NO_ZERO_DATE or NO_ZERO_IN_DATE options.
 
 #### Install PHP
 
@@ -213,7 +213,7 @@ cd randiego-partforge-xxxxxxx    (or whatever its called)
 sudo mv partforge /var/www
 ```
 
-This moves the source to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```.  Copy the PartForge config file into place, and set file and folder permissions as follows:
+This moves the source to ```/var/www``` so that the public directory is: ```/var/www/partforge/public```. Copy the PartForge config file into place, and set file and folder permissions as follows:
 
 ```
 cp /var/www/partforge/config-sample.php /var/www/partforge/config.php
@@ -246,15 +246,15 @@ exit
 
 #### Run the PartForge installer
 
-Browse to ```http://{MYIP}/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration.  Here are some actions that might be needed to get all green on the Server Enviroment checks:
+Browse to ```http://{MYIP}/partforge/install.php``` and follow the steps to agree to the license and to perform checks and initialize the database and the configuration. Here are some actions that might be needed to get all green on the Server Enviroment checks:
 
-* Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the line for the date.timezone (see https://www.php.net/manual/en/timezones.php).  For example:
+* Set date.timezone by editing the php.ini file as follows ```sudo nano /etc/php.ini``` and change the line for the date.timezone (see https://www.php.net/manual/en/timezones.php). For example:
 
 ```
 date.timezone = America/Los_Angeles
 ```
 
-Save and exit.  Restart the server with ```sudo systemctl restart php-fpm``` and refresh the install.php page to see the error fixed.
+Save and exit. Restart the server with ```sudo systemctl restart php-fpm``` and refresh the install.php page to see the error fixed.
 
 * Fix memory_limit and post_max_size in the same way.
 
@@ -266,7 +266,7 @@ sudo yum install php-gd php-json php-mbstring
 
 #### Configure cron
 
-Certain maintenance tasks need to be run on a regular basis to support notifications, new user workflow, and various database optimization tasks.  To enable this open the crontab editor
+Certain maintenance tasks need to be run on a regular basis to support notifications, new user workflow, and various database optimization tasks. To enable this open the crontab editor
 
 ```
 sudo EDITOR=nano crontab -e
