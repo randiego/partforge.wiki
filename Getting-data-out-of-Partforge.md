@@ -13,7 +13,7 @@ After clicking Save to Spreadsheet, you get an option to view two different spre
 ![image-20210902080527929](images/image-20210902080527929.png)
 
 * The first link (`ExportCurrentItemVersions.csv`) contains only the most recent version of the Parts you are exporting. So if there are two Parts, you will have two rows.
-* the  second link (`ExportAllItemVersions.csv`) contain all past and present version with one version per row.
+* The  second link (`ExportAllItemVersions.csv`) contain all past and present version with one version per row.
 
 If you click on a link to open the csv file, there are columns for each of the fields in the Part definitions, but there are also fields from the first level of components in each Part. For the example above, here are some of the columns:
 
@@ -34,8 +34,8 @@ If you click on a link to open the csv file, there are columns for each of the f
   * **typeversion_id**: The Type Version ID (see the Type Version number explanaion in [The Definition View Page](Guide-for-Engineers-Definition-Authors#the-definition-view-page))
 * Component Fields like
   * **Camera(to/1)**: This column contains the Serial Number of the camera component. The "to/1" means that the type object ID of the component is 1.
-  * **camera(to/1)->Manufacturer Serial Number**: The arrow notation "->" has the component name to the left and the field withing that component on the right.
-  * **camera(to/1)->Revision**: The Revision Dictionary item in the Part pointed  to by the camera component.
+  * **camera(to/1)->Manufacturer Serial Number**: The arrow notation "->" has the component name to the left and the field within that component on the right.
+  * **camera(to/1)->Revision**: The Revision dictionary item in the Part pointed to by the camera component.
 * Procedure Results (if the Show Procedure Results box was checked) like
   * **Flight Test**: List of Dispositions of the associated Flight Test Procedures. Example: "Pass; Pass".
 
@@ -47,7 +47,7 @@ If your system administrator has enabled the API by setting the `enable_open_api
 * Helping an automated test script build a list of valid serial numbers and other values for edit checking user input. You can retrieve a list of all the serial numbers for a given type and use the list to check if the technician entered a valid serial number.
 * Having an automated test get it's valid Pass criteria for field values by extracting minimum and maximum values from the PartForge dictionary.
 * Preparing a PDF Test books by programatically downloading PDFs of Parts and Procedures.
-* Using an automated script to search PartForge for all the requires tests needed to ship a product and making sure they all passed.
+* Using an automated script to search PartForge for all the required tests needed to ship a product and making sure they all passed.
 
 To use the API calls using the documentation in this section you have to replace `http://[PartForgeBaseUrl]` with the Base URL from your own installation of PartForge. To know what your Base URL is, go to the Parts tab. The Base URL is the part of the address up to just before `/struct/itemlistview`. So, if you want to make the API call `http://[PartForgeBaseUrl]/api/getusers` to get a list of user IDs, replace `/struct/itemlistview` and everything to the right in your address bar with `/api/getusers`.
 
@@ -84,11 +84,13 @@ http://[PartForgeBaseUrl]/api/help
 
 ### Get Fully-nested Item Data
 
-These examples get the data items for a part or procedure io/10774. The resulting json string is nested, so that each component is also a complete json object. Use ?max_depth=n query parameter to limit recursion.
+These examples get the data items for a Part or Procedure `io/10774`. The resulting json string is nested, so that each Component is also a complete json object. Use `?max_depth=n` query parameter to limit recursion.
 
 ```http
 http://[PartForgeBaseUrl]/items/objects/10774
 ```
+
+
 
 ``` javascript
  {"typeversion_id":"145","effective_date":"2014-07-15 10:45:00","itemobject_id":"10774","itemversion_id":"11883","user_id":"48",
@@ -109,11 +111,13 @@ Here are some alternative formats:
 
 ### Get Fully-nested Type Definition Data
 
-These examples get the definition information for a part or procedure to/128. The resulting json string is nested, so that each component is also a complete json object. Use ?max_depth=n query parameter to increase recursion depth (default is 0).
+These examples get the Definition information for a Part or Procedure `to/128`. The resulting json string is nested, so that each component is also a complete json object. Use `?max_depth=n` query parameter to increase recursion depth (default is 0).
 
 ```http
 http://[PartForgeBaseUrl]/types/objects/128
 ```
+
+
 
 ``` javascript
  {"typeversion_id":"749","typeobject_id":"128","type_part_number":"_DEMOPART","type_description":"Demo Part",
@@ -137,11 +141,11 @@ http://[PartForgeBaseUrl]/types/objects/128
 Here are some alternative formats:
 
 -   `http://[PartForgeBaseUrl]/types/objects/128?fmt=nested` is the same as above.
--   `http://[PartForgeBaseUrl]/types/objects/128?fmt=pdf` for the PDF view of the definition sheet.
--   `http://[PartForgeBaseUrl]/types/objects/128?fmt=pdf&show_linked_procedures=1` PDF definition sheet with the definition sheets for all the linked procedures appended.
--   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3` drill in to three levels of the components.
--   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3&show_linked_procedures=1` This is the same as the json output with the addition of an element called "linked_procedures" which includes all the definition information for each of the linked procedures. This example contains the same basic information as the "fmt=pdf&show_linked_procedures=1" case above.
--   `http://[PartForgeBaseUrl]/types/versions/749` this (as well as all the above combinations) will return the definition information using the version number (tv number) instead of the most recent version. This is useful for referring to versions of a definition that are not the current version.
+-   `http://[PartForgeBaseUrl]/types/objects/128?fmt=pdf` for the PDF view of the Definition sheet.
+-   `http://[PartForgeBaseUrl]/types/objects/128?fmt=pdf&show_linked_procedures=1` PDF Definition sheet with the Definition sheets for all the linked Procedures appended.
+-   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3` drill in to three levels of the Components.
+-   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3&show_linked_procedures=1` This is the same as the json output with the addition of an element called "linked_procedures" which includes all the Definition information for each of the linked Procedures. This example contains the same basic information as the `fmt=pdf&show_linked_procedures=1` case above.
+-   `http://[PartForgeBaseUrl]/types/versions/749` This (as well as all the above combinations) will return the Definition information using the version number (tv number) instead of the most recent version. This is useful for referring to versions of a Definition that are not the current version.
 
 ### Get PDF Version of Item Page
 
@@ -153,7 +157,7 @@ http://[PartForgeBaseUrl]/items/objects/10774?fmt=pdf
 
 ### Get All Items of a Certain Type (most recent version)
 
-This returns a list of all items of the given typeobject_id (129).
+This returns a list of all items of the given `typeobject_id` (129).
 
 ```http
 http://[PartForgeBaseUrl]/items/objects?typeobject_id=129
@@ -197,7 +201,7 @@ Here are a number of variations:
 
 -   `http://[PartForgeBaseUrl]/items/versions?typeobject_id=129&get_objects=1` will return all the nested version of `itemobject_id=129`.
 -   `http://[PartForgeBaseUrl]/items/versions?typeobject_id=129&get_objects=1&max_depth=0` will return only the top level item data for each version. (faster)
--   `http://[PartForgeBaseUrl]/items/versions?typeobject_id=129&has_an_itemobject_id=12001` will return all the procedures of type 129 that are attached to the part given by the `has_an_itemobject_id=12001` parameter. (this is like the corresponding `items/objects` query)
+-   `http://[PartForgeBaseUrl]/items/versions?typeobject_id=129&has_an_itemobject_id=12001` will return all the Procedures of type 129 that are attached to the part given by the `has_an_itemobject_id=12001` parameter. (this is like the corresponding `items/objects` query)
 -   `http://[PartForgeBaseUrl]/items/versions?itemobject_id=12001` will return versions of the specified `itemobject_id`. (use if you only care about versions of a specific part.)
 -   `http://[PartForgeBaseUrl]/items/versions?typeversion_id=145` will return item versions having the exact VERSION of a TYPE. (rare)
 
@@ -213,14 +217,13 @@ http://[PartForgeBaseUrl]/items/objects?typeobject_id=129&has_an_itemobject_id=7
  {"itemobject_ids":["10774"]}
 ```
 
-### Get The Latest Procedure of a specific type attached to a specific serial number
+### Get The Latest Procedure of a specific type attached to a specific Serial Number
 
-Combining some of the queries above, you can find the latest test result (a specific number, say) given a specific serial number. Follow these
-steps:
+Combining some of the queries above, you can find the latest test result (a specific number, say) given a specific Serial Number. Follow these steps:
 
-1. Get a list of all serial numbers (`http://[PartForgeBaseUrl]/api/getserialnumbers?typeobject_id=267`). This returns a list of all itemobject_ids and the corresponding serial number. You can present this list to a user to pick an existing serial number.
-2. Then once you have the itemobject_id, you can get all the procedures of a specific typeobject_id that are associated with the specific itemobject_id you got in the previous step (`http://[PartForgeBaseUrl]/items/objects?typeobject_id=272&has_an_itemobject_id=41282`). This returns a list of itemobject_ids for the procedures of that type. This list is returned in order of effective_date. So you can just extract the last one in the list.
-3. Then simply call `http://[PartForgeBaseUrl]/items/objects/41502` to get all the fields including the value you want.
+1. Get a list of all Serial Numbers (`http://[PartForgeBaseUrl]/api/getserialnumbers?typeobject_id=267`). This returns a list of all itemobject_ids and the corresponding serial number. You can present this list to a user to pick an existing serial number.
+2. Once you have the `itemobject_id`, you can get all the Procedures of a specific `typeobject_id` that are associated with the specific `itemobject_id` you got in the previous step (`http://[PartForgeBaseUrl]/items/objects?typeobject_id=272&has_an_itemobject_id=41282`). This returns a list of itemobject_ids for the Procedures of that type. This list is returned in order of effective_date. So you can just extract the last one in the list.
+3. Call `http://[PartForgeBaseUrl]/items/objects/41502` to get all the fields including the value you want.
 
 ### Get All Comments for a Specific ItemObject Id (or TypeObject Id)
 
@@ -229,6 +232,8 @@ Get a list of all the comments attached to a specific `itemobject_id`. You can e
 ```http
 http://[PartForgeBaseUrl]/items/comments?itemobject_id=20902
 ```
+
+
 
 ``` javascript
  {"comment_ids":["11920"]}
@@ -279,7 +284,7 @@ http://[PartForgeBaseUrl]/items/documents?itemobject_id=20902&get_info=1
  "size":"435568","mime_type":"application\/octet-stream","date_added":"2015-02-19 11:54:37","user_id":"82","login_id":"lsaucedo"}]}
 ```
 
-Once you have a list of document_ids, you could then download each of these documents using the following:
+Once you have a list of document_ids, you can then download each of these documents using the following:
 
 ```http
 http://[PartForgeBaseUrl]/items/documents/17947

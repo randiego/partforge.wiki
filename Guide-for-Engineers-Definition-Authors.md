@@ -203,15 +203,15 @@ There are a number of other properties that depend on the Data Type.
 The following data types are available in the Dictionary Editor.
 
 * **boolean**: This shows Yes and No Radio buttons in the input form. The user can also leave both buttons unselected to leave the question unanswered (if not required). Since the internal values for Yes and No are 1 and 0, you can use the *minimum* and *maximum* properties to require a Yes or No Answer. For example, if the question you are asking the user should be answer "Yes", then you can set both minimum and maximum properties to 1.
-* **calculated**: This data type is automatically calculated from other input fields in  your form. It is not editable directly by the user but is instead  computed automatically from from other fields in your Definition using the formula in the *expression* parameter. When entering the expression, enclose the names of other fields in brackets. For example, the  expression `sqrt([myfield1]^2 + [myfield2]^2)` refers to the data  dictionary fields `myfield1` and `myfield2`. Test your expression using the  Preview button after saving your Definition. Here are the allowed functions:  +, -, *, /, ^, %, sin, sinh, arcsin, asin, arcsinh, asinh, cos, cosh, arccos, acos,  arccosh, acosh, tan, tanh, arctan, atan, arctanh, atanh, sqrt, abs, ln,  log, pi, e.
-* **component_subfield**: If you have any components defined, this data type can be used to  represent a field within one of the components. This provides a  convenient way for the user to edit the fields within one of the  associated components as if it were part of this record. Changes made  to this field by the user will force a new version of the associated  component. You must select the component using the *component_name* property then select the fieldname within that component using the *component_subfield* property. If the component you are referencing can be more than one type, then you have to identify which type using the *embedded_in_typeobject_id* property.
+* **calculated**: This data type is automatically calculated from other input fields in  your form. It is not editable directly by the user but is instead  computed automatically from other fields in your Definition using the formula in the *expression* parameter. When entering the expression, enclose the names of other fields in brackets. For example, the  expression `sqrt([myfield1]^2 + [myfield2]^2)` refers to the data  dictionary fields `myfield1` and `myfield2`. Test your expression using the  Preview button after saving your Definition. Here are the allowed functions:  +, -, *, /, ^, %, sin, sinh, arcsin, asin, arcsinh, asinh, cos, cosh, arccos, acos,  arccosh, acosh, tan, tanh, arctan, atan, arctanh, atanh, sqrt, abs, ln,  log, pi, e.
+* **component_subfield**: If you have any Components defined, this data type can be used to  represent a field within one of the Components. This provides a  convenient way for the user to edit the fields within one of the  associated Components as if it were part of this record. Changes made  to this field by the user will force a new version of the associated  Component. You must select the Component using the *component_name* property then select the fieldname within that Component using the *component_subfield* property. If the Component you are referencing can be more than one type, then you have to identify which type using the *embedded_in_typeobject_id* property.
 * **date**: This data type provides a calendar dropdown for entering a date.
 * **datetime**: This data type provides an enhanced calendar/time drop down for enter a full date/time expression.
-* **enum**: This data type provides a drop-down selector box where you can select  one item from the dropdown. The *options* list contains the items the  user can select from. Each line represents one choice. The line is in  the form Value=Description. The Value is what is stored in the  database, the Description is what is presented to the user in the list. If the choices are short it probably makes most sense for the Value and Description part to be the same so the option parameter looks like this:
+* **enum**: This data type provides a drop-down selector box where you can select  one item from the dropdown. The *options* list contains the items the  user can select from. Each line represents one choice. The line is in  the form Value=Description. The Value is what is stored in the  database and the Description is what is presented to the user in the list. Here is an example *options* parameter and the resulting input field:
   ![image-20210828155513813](images/image-20210828155513813.png)
-* **float**: This data type is used for entering a number. If *minimum* or *maximum*  properties are entered, the user is warned when values are out of range. A  user can still enter a value out of range as with missing *required* fields, but they will be warned and a red message shown. A *subcaption* is automatically generated that  indicates the allowed input range and units.
+* **float**: This data type is used for entering a number. If the *minimum* or *maximum*  properties are entered, the user is warned when values are out of range. A  user can still enter a value out of range as with missing *required* fields, but they will be warned and a red message shown. A *subcaption* is automatically generated that  indicates the allowed input range and units.
 * **text**: This data type is used to represent a multiline block of text.
-* **varchar**: This data type is used to represent a single line of text. Specify the maximum length of the  input using the *len* property. Leave it blank if no limit.
+* **varchar**: This data type is used to represent a single line of text. Specify the maximum length of the  input using the *len* property. Leave it blank if no limit. If you set the *unique* property to 1, and you enter a non-blank value, the system will require that this field be unique across all items of this type. You might use this for alternate identifiers like manufacturer serial numbers.
 
 ## Editing Definitions: Components
 
@@ -219,7 +219,7 @@ The third section in the Definition Editor is for defining Components.
 
 ![image-20210828161143281](images/image-20210828161143281.png)
 
-Components point to other Part Definitions in PartForge. This is the way relationships are defined between different Parts and Procedures. For example, if this Definition describes an assembly made up of other Parts in PartForge, you would add a Component for each one here. If this Definition describes a Procedure, then you add a component to identify what Part this Procedure should be associated with.
+Components point to other Part Definitions in PartForge. This is the way relationships are defined between different Parts and Procedures. For example, if this Definition describes an assembly made up of other Parts in PartForge, you would add a Component for each one here. If this Definition describes a Procedure, then you add a Component to identify what Part this Procedure should be associated with.
 
 If you click the add button or one of the edit buttons in the right column, the Component Editor opens:
 
@@ -227,27 +227,27 @@ If you click the add button or one of the edit buttons in the right column, the 
 
 The way you specify a name, caption, subcaption, featured, and required properties are the same as with the [Data Dictionary Editor](#editing-definitions-data-dictionary).
 
-The main property that needs to be set in the editor is for Component Type(s). This drop-down list contains all the Part definitions in the system. In the above example, the Definition for "140-234 (HD Camera)" is selected. So when the user adds or edits a Part or Procedure with this component, they will get a dropdown list for this field containing all the Parts of the type "140-234 (HD Camera)":
+The main property that needs to be set in the editor is for Component Type(s). This drop-down list contains all the Part definitions in the system. In the above example, the Definition for "140-234 (HD Camera)" is selected. So when the user adds or edits a Part or Procedure with this Component, they will get a dropdown list for the corresponding input field that contains all the Parts of the type "140-234 (HD Camera)":
 
 ![image-20210829132957505](images/image-20210829132957505.png)
 
-An important feature of components is that you are not limited to selecting a component of only a single type. You can specify multiple types in the Component Type(s) selector for a single component. With multiple types defined for a component, the user will see Serial Numbers for all the specified types in the dropdown. In the Camera example above, you might want to be able to have one of a number of different types of cameras to choose from for the Camera component.
+An important feature of Components is that you are not limited to selecting a Component of only a single type. You can specify multiple types in the Component Type(s) selector for a single Component. With multiple types defined for a Component, the user will see Serial Numbers for all the specified types in the dropdown. In the Camera example above, you might want to be able to have one of a number of different types of cameras to choose from for the Camera component.
 
 ### Using Components to Link Procedures to Parts
 
-As described in the [Technician User Guide](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), a user normally adds a procedure by clicking the Add New Procedure button on the Part View page:
+As described in the [Technician User Guide](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), a user normally adds a procedure by clicking the Add New Procedure button on the [Part View page](Guide-for-Technician-Users#part-view-page):
 
 ![image-20210828163223186](images/image-20210828163223186.png)
 
-The way these Procedures show up in this drop-down is by linking the Procedure to the Part, *not* by linking the Part to Procedure. That is, if you want the procedure "Program and Boot Main Board" to show up in this Part View of "110-100 (Sym 5x Main Controller Board", you edit the Procedure Definition and add a component of the type "110-100 (Sym 5x Main Controller Board".
+The way these Procedures show up in this drop-down is by linking the Procedure to the Part, *not* by linking the Part to Procedure. That is, if you want the Procedure "Program and Boot Main Board" to show up in this Part View of "110-100 (Sym 5x Main Controller Board", you edit the Procedure Definition and add a Component of the type "110-100 (Sym 5x Main Controller Board".
 
-If you look at the Definition View for the "Program and Boot Main Board" procedure in this example, you see the following layout:
+If you look at the Definition View for the "Program and Boot Main Board" Procedure in this example, you see the following layout:
 
 ![image-20210829135141849](images/image-20210829135141849.png)
 
-The circled component in this Procedure's layout forms the link.
+The circled component in this Procedure's layout creates the link.
 
-It is also possible to have a procedure which links to multiple Parts. You do this by adding more than one component to your Procedure Definition. This lets a user add a Procedure from multiple places. This also makes sense where a test involves multiple Part objective in PartForge. For example, one of the components included in your Procedure could be a Part representing a calibrated test fixture required for the test.
+It is also possible to have a Procedure which links to multiple Parts. You do this by adding more than one component to your Procedure Definition. This lets a user add a Procedure from multiple places. This also makes sense where a test involves multiple Parts in PartForge. For example, one of the Components included in your Procedure could be a Part representing a calibrated test fixture required for the test.
 
 ## Editing Definitions: Form Layout
 
@@ -257,7 +257,7 @@ At the bottom of the Definition Editor, is the Form Layout Editor.
 
 ![image-20210829144204861](images/image-20210829144204861.png)
 
-This is how you define the position both Data Dictionary fields and Components for your Part or Procedure. Every field and Component must appear in this layout (no hidden fields). Use the add field button at the bottom to insert fields into the grid. Use the buttons on the tiles for editing and moving.
+This is where you define the positions of both Data Dictionary fields and Components for your Part or Procedure. Every field and Component must appear in this layout. Hidden fields are not allowed. Use the add field button at the bottom to insert fields into the grid. Use the buttons on the tiles for editing and moving.
 
 ![image-20210829152122318](images/image-20210829152122318.png)
 
@@ -283,13 +283,13 @@ If you save this Definition and preview what the user will see, this part of the
 
 ## Editing Definitions: Saving, Previewing, and Releasing
 
-Once you have finished your Part or Procedure definition, click Save at the bottom of the Definition Editor. If you have not included all the defined fields and components in the layout, or there is some other error, you will see a warning message. If you encounter a warning on saving, like you didn't include one of the fields in your layout, you are given the option to ignore the warning. *Don't do it!* These messages are your friend and will help you avoid difficult-to-debug problems long after you have forgotten you ignored the warning.
+Once you have finished your Part or Procedure Definition, click Save at the bottom of the Definition Editor. If you have not included all the defined fields and Components in the layout, or there is some other error, you will see a warning message. If you encounter a warning on saving, saying you didn't include one of the fields in your layout, you are given the option to ignore the warning. *Don't do it!* These messages are your friend and will help you avoid difficult-to-debug problems long after you have forgotten you ignored the warning.
 
 After Saving, you are returned to the [Definition View Page](#the-definition-view-page) where you can use the Preview button to check your work.
 
 ### Releasing a Draft
 
-At this point, your Definition is not yet active. It is a [Draft Definition](#definition-drafts). Click the Release This Draft button to make it active. As a Draft, you can also return to editing it with the Edit This Draft button or derive another Draft version using the New Draft button.
+At this point, your Definition is not yet active. It is a [Draft Definition](#definition-drafts). Users cannot use it yet. Click the Release This Draft button to make it active. As a Draft, you can also return to editing it with the Edit This Draft button or derive another Draft version using the New Draft button.
 
 After you release your Definition, users can start adding Parts or Procedures of this type. If no parts have been created yet in the system with this version of the Definition, you can edit it by first clicking the Revert to Draft button. Otherwise you need to use the Edit button to create a new Draft.
 
@@ -297,19 +297,19 @@ After you release your Definition, users can start adding Parts or Procedures of
 
 ### Upgrading Items to use New Definitions
 
-If you have created a new version of an existing Definition, you may have a number of items that have already been created with the older version of the definition. (See [Definition Versions](#definition-versions) above.) You can get a complete list by opening the dropdown at the top of the Definition View page.
+If you have created a new version of an existing Definition, you may have a number of items that have already been created with the older version of the Definition. (See [Definition Versions](#definition-versions) above.) You can get a complete list by opening the dropdown at the top of the Definition View page.
 
 ![image-20210829161819890](images/image-20210829161819890.png)
 
-The items in this list are all the version of the Definition and include an item count for each of those versions. In this example, there are 3 items with the original version of this Definition. Here are some of your options:
+The items in this list are all the versions of the Definition and include an item count for each of those versions. In this example, there are 3 items with the original version of this Definition. Here are some of your options:
 
 * You can leave the old items alone. They will continue to appear in the system with original layout and fields they were last saved with. In some ways this is the safest thing to do if you want to preserve historical information. All new items will be created with the "Current" version of the Definition.
-* You can upgrade individual items of the old type as describe in the overview of [Definition Versions](#definition-versions).
-* You can upgrade all of a specific version to the latest version. You do this by selecting the old version in the dropdown with the items you want to upgrade, then click the Upgrade Items button that appears. The system will attempt to upgrade all of the items. It may prevent this operation if it detects that inconsistencies might result. If there are only simple additions or alterations to the Definition between the source and target versions, this process works well. One reason you might want to do this instead of leaving the old items at the old revisions is if you are analyzing historical data and want to compare all items in a single spreadsheet, for example.
+* You can upgrade individual items of the old type as describe in the overview of [Definition Versions](#definition-versions). That is, you just upgrade individual items as you need to whenever you are editing them.
+* You can upgrade all of a specific version to the latest version. You do this by selecting the old version in the dropdown with the items you want to upgrade, then click the Upgrade Items button that appears. The system will attempt to upgrade all of the items. It may prevent this operation if it detects that inconsistencies might result. If there are only simple additions or alterations to the Definition between the source and target versions of the Definition, this process works well. One reason you might want to do this instead of leaving the old items at the old revisions is if you are analyzing historical data and want to compare all items in a single spreadsheet, for example.
 
 ## Versions and Record Locators
 
-The concept of Versions and history is fundamental to PartForge. So it is important to understand that when you click the Edit button in the upper left of a Part or Procedure page, you are creating a new version of the  item. These versions should be thought of as mirroring real events rather than just an editing log. This is why you are normally asked to enter the Effective Date when you edit a Part. The Effective Date that you enter should correspond to when the new information became available or when a component was physically added or changed. If you follow this approach, then the Version history of a Part ends up being the same as that actual history of the physical part or assembly.
+The concept of Versions and history is fundamental to PartForge. This is reflected in the way you browse and located objects in PartForge. This section goes a little deeper into how versions are referenced.
 
 Each Part (and also Procedure) has a Record Locator associated with it.
 
@@ -321,19 +321,19 @@ Notice also that this sequence appears at the end of the address that you get wh
 
 ![image-20210819080711591](images/image-20210819080711591.png)
 
-Below the "io/22" on the Part Page, there is the alternate locator "iv/46". This is the Item *Version* locator. If you enter this string ("iv/46") into the search bar, you will be taken to this specific version of the Part even if it is no longer the most recent version. When you edit the part, the Item Version number will change, but the Item Object number will stay the same ("io/22" in this case). Normally, you  would use the Item Object number ("io/22") to locate and refer to a Part or Procedure.
+Below the "io/22" on the Part Page, there is the alternate locator "iv/46". This is the Item *Version* locator. If you enter this string ("iv/46") into the search bar, you will be taken to this specific version of the Part even if it is no longer the most recent version. When you edit the Part, the Item Version number will change, but the Item Object number will stay the same ("io/22" in this case). Normally, you  would use the Item Object number ("io/22") to locate and refer to a Part or Procedure. In fact, if you just enter "22" into a search box, it will assume you mean "io/22".
 
-The easiest way to time-travel to earlier versions on the Part page is to use the Timeline panel on the right and click on one of the radio buttons (circles) next to a version entry with the wrench icon:
+The easiest way to time-travel to earlier versions on the Part page is to use the [Timeline panel](Guide-for-Technician-Users#timeline-right-panel) on the right and click on one of the radio buttons (circles) next to a version entry (wrench icon):
 
 ![image-20210819082042713](images/image-20210819082042713.png)
 
-This will show all the field values as they existed when this selected version was entered.
+This will show all the field values in the left panel as they existed when this selected version was entered.
 
 ## Watching Parts and Procedures
 
-PartForge contains a fairly simple change notification system that lets users of all types get notifications when Parts, Procedures, and their Definitions change. To use this Watch functionality you need to have the email address set for your account from the My Account tab.
+PartForge contains a simple change notification system that lets users of all types get notifications when Parts, Procedures, and their Definitions change. To use this Watch functionality you need to have the email address set for your account from the My Account tab.
 
-When you Watch an item or definition, you have options to notify you instantly by email and also to send you a daily email summary of all the activity on this Part or Procedure.
+When you Watch an item or Definition, you have options to notify you instantly by email and also to send you a daily email summary of all the activity on this Part or Procedure.
 
 ![image-20210830075548084](images/image-20210830075548084.png)
 
@@ -345,7 +345,7 @@ If you click on the Watch button at the top of [the Definition View Page](#the-d
 
 ![image-20210830071459201](images/image-20210830071459201.png)
 
-When you start watching a Definition, you will get notified of any changes to this Definition. If you select the "Also Include Any Item of This Type" you will get notified anytime anyone adds, edits, or deletes any item of this type.
+When you start watching a Definition, you will get notified of any changes to this Definition. If you select the "Also Include Any Item of This Type" option you will get notified anytime anyone adds, edits, or deletes any item of this type.
 
 ### Watching a Single Part or Procedure
 
@@ -363,11 +363,11 @@ The "Showing:" dropdown at the top of the table allows you to select, your Watch
 
 ![image-20210830224552145](images/image-20210830224552145.png)
 
-A handy shortcut for viewing a user's activity is to go to the [User Page](System-Administration-and-User-Management#manage-user-settings) for a user and click the Show Activity button. So you can be viewing a Part, click a name in the timeline for a part, then click Show Activity and in two clicks total, you will be view that user's activity:
+A handy shortcut for viewing a user's activity is to go to the [User Page](System-Administration-and-User-Management#manage-user-settings) for a user and click the Show Activity button. For example, if you are viewing a Part, click a name in the [Timeline panel](Guide-for-Technician-Users#timeline-right-panel), then click Show Activity and in two clicks, you will be view that user's activity:
 
 ![image-20210830224939244](images/image-20210830224939244.png)
 
-Next to the dropdown for "Showing:" is the Manage My Watchlist button. Clicking the button opens a page which lists all the current Watches that you have set.
+Next to the dropdown for "Showing:" in the Activity tab is the Manage My Watchlist button. Clicking the button opens a page which lists all the current Watches that you have set.
 
 ![image-20210830225256843](images/image-20210830225256843.png)
 
@@ -375,12 +375,12 @@ This page gives you some limited ability to alter your watchlist by using the No
 
 ## How PartForge and Product Data Management (PDM) Systems Coexist
 
-PartForge has some obvious overlap with traditional PDM systems that are typically tasked with managing bills of material, drawings, assembly instructions, design change history, as well as the workflow for controlling changes to this design information and reporting defects. PartForge collects, organizes, and communicates the data generated by the manufacturing process. These are distinct functions, but there are certain things you can do to make it easy for engineers and technicians to easily move back and forth between these systems.
+PartForge has some obvious overlap with traditional PDM systems.  PDM systems are typically tasked with managing bills of material, drawings, assembly instructions, design change history, and associated change workflows, including defect reporting. PartForge collects, organizes, and communicates the data generated by the manufacturing process. These are distinct functions, but there are still certain things you can do to make it easy for engineers and technicians to easily move back and forth between these systems. Here are some ideas:
 
-* Use exactly the same Part Numbers in your Definitions as you do in your PDM system. Using multiple [Aliases](#part-number-aliases) for a Part can help with this. For example, instead of using a generic Part Number like "PUMP" to contain the data for any of 10 different pumps, you can use 10 different Aliases in your Definition that each have the actual Part Number for that type of pump. By doing this, a PartForge user doesn't need to know the details of how the Definitions were setup to locate an item. They just always search for the Part Number.
-* Submit Part and Procedure Definitions with your Engineering Changes (ECOs) in the change workflows for your PDM system. The PDF button on the  [Definition View Page](#the-definition-view-page) was designed for this purpose. It generates a PDF of the Definition that contains all the information needed to recreate the Definition. So by including this PDF on an ECO, you maintain a certain amount of synchronization between the systems. One way to ensure  this is done consistently is to add a process to your ECO release cycle to include the current version of this PDF. For example, the PDM administrator could have an account in PartForge and check if a PartForge Definition exists that matches the Part being changed. If so, they can generate the PDF and attach it to the item in the PDM system.
+* Use exactly the same Part Numbers in your Definitions as you do in your PDM system. Using multiple [Aliases](#part-number-aliases) for a Part can help with this. For example, instead of using a generic Part Number in PartForge like "PUMP" to contain the data for any of 10 different pumps, you can use 10 different Aliases in your Definition that each have the actual Part Number for that type of pump. By doing this, a PartForge user doesn't need to know the details of how the Definitions were setup to locate an item. They just always search for the Part Number.
+* Submit Part and Procedure Definitions with your Engineering Changes (ECOs) in the change workflows for your PDM system. The PDF button on the  [Definition View Page](#the-definition-view-page) was designed for this purpose. It generates a PDF of the Definition that contains all the information needed to recreate the Definition. So by including this PDF on an ECO, you maintain a certain amount of synchronization between the systems. One way to ensure  this is done consistently is to add a process to your ECO release cycle to include the current version of this PDF. For example, the PDM administrator could have an account in PartForge and check if a PartForge Definition exists that matches the Part being changed. If so, they can generate the PDF and attach it to the item in the PDM system. This arrangement allows a certain amount of freedom for the engineer to change Definitions without the  burden of a formal release cycle.  But it provides for snap-shotting of the Definitions when a manufacturing change is significant enough to result in a formal change in the PDM system. 
 * Manufacturing Assembly Instructions that  are part of your PDM repository should include specific instructions for adding information to corresponding items in PartForge. For example, your assembly instructions might instruct the assembler technician to update Part information, add Procedures, post specific sets of photos, perform QC signoffs in PartForge.
-* You can add fields like Job Number and Revision to Part Definitions. Your PDM and manufacturing systems use job numbers and other workflow numbers like defect tracking number. If you have a Job Number field defined, there is a place to have a cross reference. A single Job Number can be used for the manufacturing job number, rework numbers, and even warrantee repair numbers and the  Part moves through its lifecycle. Each time a user handles the Part, they edit the Part page and change the "Job Number" to match the current work being done. This adds a new version and preserves the old Job Number.
+* You can add fields like Job Number and Revision to Part Definitions. Your PDM and manufacturing systems use job numbers and other workflow numbers like defect tracking number. If you have a Job Number field defined, there is a place to have a cross reference. A single Job Number can be used for the manufacturing job number, rework numbers, and even warrantee repair numbers and the  Part moves through its lifecycle. Each time a user handles the Part, they edit the Part page and change the "Job Number" to match the current work being done. This adds a new version and preserves the old Job Number. Even if you don't have a dedicated field, you can also encourage users of PartForge to add comments to a Part's timeline that contain a Job Number instead of using a dedicated field.
 
 ## Quality Control (QC) Checks
 
@@ -388,5 +388,6 @@ While there is no special functionality in PartForge for handling QC inspections
 
 A slightly more elaborate type inspection would be to include questions in your Part Definition that must be answered as part of an inspection step. Your QC inspector uses the Edit button to answer the QC questions that are in the Part form. This could be in the form of Yes/No questions (booleans) in a checklist. As with any changes, PartForge automatically time-stamps the changes and keeps track of the person answering these questions.
 
-A more elaborate version of this would be to have a dedicated QC Inspection Procedure added to the Part. The QC inspector would use the [Add New Procedure](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown on the Part Page. This could be suitable for more elaborate inspections. This has the benefit of have the built-in disposition field available.
+An even more elaborate version of this would be to have a dedicated QC Inspection Procedure added to the Part. The QC inspector would use the [Add New Procedure](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown on the Part Page. This could be suitable for more elaborate inspections. This has the benefit of have the built-in disposition field available.
 
+All of these techniques depend on the inspector logging in with their own credentials.
