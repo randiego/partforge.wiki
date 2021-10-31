@@ -143,6 +143,8 @@ PartForgeLink.exe is a VB.NET Windows program that takes a file (a `.pforgex` fi
 
 PartForgeLink is built with Visual Studio Community 2017. Later versions should work too. The  project is bundled with the PartForge repository and appears in the ```PartForgeLink``` directory. The project includes a built version of ```PartForgeLink.exe``` in the location ```PartForgeLink\VBNETProject\bin\Release``` which you can use directly as the ```[install directory]``` referenced in the following section. To build the project yourself, download Visual Studio Community 2017, open the project file ```PartForgeLink.vbproj``` and build the Release version (select Release on the tool bar, then build). This  will create or update the files ```PartForgeLink.exe``` and ```PartForgeLink.ini``` in the ```PartForgeLink\VBNETProject\bin\Release``` folder.
 
+### PartForgeLink.ini
+
 You must tell PartForgeLink where your PartForge server is located by editing  `[install directory]\PartForgeLink.ini` and setting this  entry:
 
 ```ini
@@ -150,6 +152,15 @@ PartForgeLoginUrl=http://localhost/partforge/user/login?table=user
 ```
 
 This is the URL in the address bar of your browser when you go to the login page.
+
+PartForgeLink will look for `PartForgeLink.ini` in the "Current" directory. This is normally the directory from which you launch `PartForgeLink.exe`. If you are launching from a python script, the current directory might be the location of your script instead. In this case, you would need to place `PartForgeLink.ini` in the directory with your script, or alternatively have your script set the current directory before launching PartForgeLink like this:
+
+``` python
+os.chdir("C:\\MyPartForgeLink")
+os.startfile("C:\\MyPartForgeLink\\PartForgeLink.exe")
+```
+
+In this example, the install directory location `[install directory]` is `C:\\MyPartForgeLink` .
 
 ### PartForgeLink Usage
 
@@ -205,9 +216,11 @@ PartForgeLink works like this:
 
 While PartForgeLink can be used to create new Part objects with new Serial Numbers, it is much more common to use PartForgeLink to creating new Procedure objects for existing Parts. The assumption is that Parts get into the system via manual means: for example a person that assembled the Part enters it, or a person receiving a purchased Part enters it.
 
+If you are using PartForgeLink to upload or modify data on a Part object, then you must include the tag  `<item_serial_number></item_serial_number>` in the header section with the serial number you are creating or modifying. If the Part does not exist in the system, a new one will be created. If it does exist, a new version will be created if there are any changes. If you want to add a new comment or attachment to an existing Part, include the comment block in your `.pforgex` file.
+
 ### Format Notes
 
-- Note that the date/time formats are flexible and only require that .NET DataTime.TryParse and php strtotime() understand it. For example, ```12/18/2013 14:13:01.2345``` works too.
+- Note that the date/time formats are somewhat flexible and only require that .NET DataTime.TryParse and php strtotime() understand it. An example of where it is picky is the date order since `MM/DD/YYYY HH:MM` or `YYYY-MM-DD HH:MM` are fine, but *not* `MM-DD-YYYY HH:MM`.
 - Fields that contain general text, like the comment text field `<text><![CDATA[Pumping Curve Result Files.]]></text>`, usually need to be enclosed (as shown) in the standard XML "character data" wrapper. In this case you prefix your text with "`<![CDATA[```" and end it with "```]]>`". (In fact, bracketing the field values with "`<![CDATA[`" and end it with "`]]>`" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
 
 ### Advanced Technique: Locking and Adding Custom Error Messages to Uploaded Fields
