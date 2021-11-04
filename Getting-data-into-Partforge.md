@@ -216,7 +216,7 @@ PartForgeLink works like this:
 
 While PartForgeLink can be used to create new Part objects with new Serial Numbers, it is much more common to use PartForgeLink to creating new Procedure objects for existing Parts. The assumption is that Parts get into the system via manual means: for example a person that assembled the Part enters it, or a person receiving a purchased Part enters it.
 
-If you are using PartForgeLink to upload or modify data on a Part object, then you must include the tag  `<item_serial_number></item_serial_number>` in the header section with the serial number you are creating or modifying. If the Part does not exist in the system, a new one will be created. If it does exist, a new version will be created if there are any changes. If you want to add a new comment or attachment to an existing Part, include the comment block in your `.pforgex` file.
+If you are using PartForgeLink to upload or modify data on a Part object, then you must include enough information the header to uniquely specify the target.  For example, you could include just the tag`<itemobject_id>`, or alternatively, both the  `<item_serial_number>` and `<typeobject_id>` tags in the header section. If the Part does not exist in the system, a new one will be created. If it does exist, a new version will be created if there are any changes. If you want to add a new comment or attachment to an existing Part, include the comment block in your `.pforgex` file.
 
 ### Format Notes
 
