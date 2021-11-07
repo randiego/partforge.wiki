@@ -145,7 +145,9 @@ The following procedures will overwrite all the source files in your PartForge i
    powershell -ExecutionPolicy ByPass -File upgrade_partforge.ps1
    ```
 
-5. Edit the [System Configuration File](#system-configuration-file-configphp) and comment out `$config['lockout_all_users']` line to allow users back in again. Immediately attempt to log in, so that you can follow the upgrade prompt before any other users do.
+5. Edit the [System Configuration File](#system-configuration-file-configphp) and comment out `$config['lockout_all_users']` line to allow users back in again. Immediately attempt to log in, so that you can follow the upgrade prompt before any other users do. Not all upgrades will include the database, so you may not see this prompt.
+
+![image-20211107072102507](images/image-20211107072102507.png)
 
 ### Upgrading on CentOS VirtualBox Installation
 
@@ -189,7 +191,9 @@ The following procedures will overwrite all the source files in your PartForge i
    /bin/sh upgrade_partforge.sh
    ```
 
-4. Edit the [System Configuration File](#system-configuration-file-configphp) and comment out `$config['lockout_all_users']` line. Immediately attempt to log in, so that you can follow the upgrade prompt before any other users do.
+4. Edit the [System Configuration File](#system-configuration-file-configphp) and comment out `$config['lockout_all_users']` line. Immediately attempt to log in, so that you can follow the upgrade prompt before any other users do. Not all upgrades will include the database, so you may not see this prompt.
+
+![image-20211107071811982](images/image-20211107071811982.png)
 
 ## User Accounts
 
