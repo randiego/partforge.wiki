@@ -225,7 +225,7 @@ If you click the add button or one of the edit buttons in the right column, the 
 
 ![image-20211114095541576](images/image-20211114095541576.png)
 
-The way you specify a name, caption, subcaption, featured, and required properties are the same as with the [Data Dictionary Editor](#editing-definitions-data-dictionary). The Max Uses property is unique to Components and specifies the maximum number of time a Part can appear as a Component in other Parts. Set it to "0" if you want unlimited uses. This property is only available in Part Definitions so you won't see it if you are editing a Procedure Definition.
+The way you specify a name, caption, subcaption, featured, and required properties are the same as with the [Data Dictionary Editor](#editing-definitions-data-dictionary). The Max Uses property is unique to Components and specifies the maximum number of times a Part can appear as a Component in other Parts. Set it to "0" if you want unlimited uses. Set it to "-1" if you also don't want its use on this part to count against the Max Uses checking on other Parts. This property is only available in Part Definitions so you won't see it if you are editing a Procedure Definition.
 
 The main property that needs to be set in the editor is for Component Type(s). This drop-down list contains all the Part definitions in the system. In the above example, the Definition for "140-234 (HD Camera)" is selected. So when the user adds or edits a Part or Procedure with this Component, they will get a dropdown list for the corresponding input field that contains all the Parts of the type "140-234 (HD Camera)":
 
