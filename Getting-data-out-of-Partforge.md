@@ -93,13 +93,15 @@ http://[PartForgeBaseUrl]/items/objects/10774
 
 
 ``` javascript
- {"typeversion_id":"145","effective_date":"2014-07-15 10:45:00","itemobject_id":"10774","itemversion_id":"11883","user_id":"48",
+{"typeversion_id":"145","effective_date":"2014-07-15 10:45:00","itemobject_id":"10774","itemversion_id":"11883","user_id":"48",
  "disposition":"Pass","demo_part":{"typeversion_id":"144","effective_date":"2014-03-18 10:35:00","itemobject_id":"7688",
  "itemversion_id":"8633","user_id":"1","item_serial_number":"DEM001","text_field1":"Text Value",
  "enum_field1":"option1","boolean_field1":true},"measurement_text_field1":"This is the text","measurement_boolean_field1":true}
 ```
 
-Here are some alternative formats:
+If there are any field errors associated with an object (fields that appear with a red background), then the output will also include the special `field_validation_errors` which consists of a json object containing each of the validation messages.
+
+Here are some alternative formats for the calls:
 
 -   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=nested` is the same as above.
 -   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=sheet` for an alternative output using field names that are like the ones in the Save to Spreadsheet buttons. In this format, fields inside components look like "demo_part->Item Serial Number".
