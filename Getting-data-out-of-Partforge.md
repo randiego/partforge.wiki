@@ -294,6 +294,8 @@ Once you have a list of document_ids, you can then download each of these docume
 http://[PartForgeBaseUrl]/items/documents/17947
 ```
 
+As with the  `/items/comments` interface, you can return the documents associated with `attachment` type fields by adding the parameter `is_fieldcomment=1` and also limit the query to the name of a specific attachment fields with the parameter `field_name=MYFIELDNAME`.
+
 ### Get Recent System Activity (Change Log)
 
 This returns a list of changes made by users. This includes all edits made by all users.
