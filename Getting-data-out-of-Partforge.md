@@ -101,6 +101,8 @@ http://[PartForgeBaseUrl]/items/objects/10774
 
 If there are any field errors associated with an object (fields that appear with a red background), then the output will also include the special `field_validation_errors` which consists of a json object containing each of the validation messages.
 
+The value for `attachment` type fields corresponds to a comment Id number that you  will need to retrieve separatelly (example: `http://[PartForgeBaseUrl]/items/comments/12345`).
+
 Here are some alternative formats for the calls:
 
 -   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=nested` is the same as above.
@@ -235,8 +237,6 @@ Get a list of all the comments attached to a specific `itemobject_id`. You can e
 http://[PartForgeBaseUrl]/items/comments?itemobject_id=20902
 ```
 
-
-
 ``` javascript
  {"comment_ids":["11920"]}
 ```
@@ -262,6 +262,8 @@ If you want to get all comments for a Type, you can use
 ```http
 http://[PartForgeBaseUrl]/items/comments?typeobject_id=112&get_info=1
 ```
+
+By default, these queries each return comments that appear in the [Timeline (Right Panel)](Guide-for-Technician-Users#timeline-right-panel) on the Part View Page. If you want to return the comments and attachments associated with `attachment` type fields, add the parameter `is_fieldcomment=1`. You can limit this to the name of a specific attachment field with the parameter `field_name=MYFIELDNAME`.
 
 ### Get All Documents for a Specific ItemObject Id
 
