@@ -221,7 +221,29 @@ If you are using PartForgeLink to upload or modify data on a Part object, then y
 ### Format Notes
 
 - Note that the date/time formats are somewhat flexible and only require that .NET DataTime.TryParse and php strtotime() understand it. An example of where it is picky is the date order since `MM/DD/YYYY HH:MM` or `YYYY-MM-DD HH:MM` are fine, but *not* `MM-DD-YYYY HH:MM`.
+
 - Fields that contain general text, like the comment text field `<text><![CDATA[Pumping Curve Result Files.]]></text>`, usually need to be enclosed (as shown) in the standard XML "character data" wrapper. In this case you prefix your text with "`<![CDATA[```" and end it with "```]]>`". (In fact, bracketing the field values with "`<![CDATA[`" and end it with "`]]>`" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
+
+- For `attachment` type field uploads, you use place a `<comment>` tag inside the corresponding `<field>` tag like this:
+
+  ```xml
+  <measurement>
+  ...
+    <data>
+      ...
+      <field name="my_logfile_field">
+        <comment>
+          <text><![CDATA[Battery Temperature Log.]]></text>
+          <fileattachment>C:\MyDataLocation\Log_2020-10-02-0732.png</fileattachment>
+          <fileattachment>C:\MyDataLocation\Log_2020-10-02-0732.csv</fileattachment>
+        </comment>
+      </field>
+      ...
+    </data>
+  </measurement>
+  ```
+
+  If the definition for this object has a field called `my_logfile_field` of the type `attachment` then the comment text and the two files will be uploaded to that field.
 
 ### Advanced Technique: Locking and Adding Custom Error Messages to Uploaded Fields
 
