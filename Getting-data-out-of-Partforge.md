@@ -65,6 +65,8 @@ http://[PartForgeBaseUrl]/api/getserialnumbers?typeobject_id=35
  "10994":"LP1012L534",...},"errormessages":[]}
 ```
 
+In the response, the key is the `itemobject_id` of the part and the value is the serial number.
+
 ### Get List of Valid Usernames
 
 ```http
