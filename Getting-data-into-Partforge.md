@@ -244,6 +244,8 @@ If you are using PartForgeLink to upload or modify data on a Part object, then y
   ```
 
   If the definition for this object has a field called `my_logfile_field` of the type `attachment` then the comment text and the two files will be uploaded to that field.
+  
+- If you use the tag `<force_new_object_or_version>` in the `<header>` section, you can update existing procedures versions instead of creating a new procedure. To do this, you include `<force_new_object_or_version>version</force_new_object_or_version>` in the header section of your `pforgex` file along with an `<itemobject_id>` tag containing the ID of the procedure you want to update. You may need to use the [Serial Number API Call](Getting-data-out-of-Partforge#get-serial-numbers) and the [Get Procedures API Call](Getting-data-out-of-Partforge#get-all-comments-for-a-specific-itemobject-id-or-typeobject-id) to get the right itemobject_id.
 
 ### Advanced Technique: Locking and Adding Custom Error Messages to Uploaded Fields
 
