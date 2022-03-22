@@ -99,13 +99,13 @@ If you added this version my mistake or entered something wrong, you can use sma
 
 From the Part View page, if you click on the Add Comments or Attachments button, this will open up the comments editor page:
 
-![image-20210815151534558](images/image-20210815151534558.png)
+![image-20210815151534558](images/image-20220321080811742.png)
 
-Type in your comments. To add files, you can use the Add files... button or simply drag and drop the files and photos onto the page. This will automatically upload them.
+The simplest way to use this form is to just enter you comment in the Comment Text field and click Save. The Effective Date is prefilled to the current date and time, but you can change it to something else if the comment corresponds to an earlier event and you want it to appear in the correct place in the  [Timeline](#timeline-right-panel).
 
-The easiest way to take and upload photos is to use the web browser on you smartphone or tablet and use the Add files... button to select existing photos or take new ones. To quickly jump to a Part View page from your phone, see [Share a Link to a Part](#share-a-link-to-a-part).
+To add files, you can use the Add files... button or simply drag and drop the files and photos onto the page. Upload multiple files at the same time by selecting or draging them all at once. If you have a tablet or smartphone connected to the same network as PartForge, you can scan the QR code with your camera and follow the instructions on your device to take and upload photos directly from your device.
 
-Upload multiple files at the same time by selecting or draging them all at once.
+If you want to send a copy of this comment to one or more PartForge users, enter the name(s) in the Send To field. The email will include a link to the current Page.
 
 When you are done, click Save to see the results saved in the [Timeline](#timeline-right-panel):
 
@@ -157,7 +157,7 @@ Click the button Link to Page to open the Link to This Page window:
 
 ![image-20210815153208664](images/image-20210815153208664.png)
 
-Use Ctrl-C to copy the link to the clipboard. Notice that this also shows a QR code with a link to this page. The QR code is a quick way to open the page for a Part in the browser of a smartphone or tablet. This is useful if you want to [add photos](#adding-comments-files-and-photos).
+Use Ctrl-C to copy the link to the clipboard, scan the QR code to navigate your mobile device to this page, or enter a user name or login and a message to email a link to this page.
 
 ### Printing or Generating a PDF File
 

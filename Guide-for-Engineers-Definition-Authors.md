@@ -368,11 +368,19 @@ A handy shortcut for viewing a user's activity is to go to the [User Page](Syste
 
 ![image-20210830224939244](images/image-20210830224939244.png)
 
+### Manage My Watchlist
+
 Next to the dropdown for "Showing:" in the Activity tab is the Manage My Watchlist button. Clicking the button opens a page which lists all the current Watches that you have set.
 
 ![image-20210830225256843](images/image-20210830225256843.png)
 
 This page gives you some limited ability to alter your watchlist by using the Notify Instantly and Notify Daily checkboxes. The main use of this page is to see in one place, all the parts and procedures you are watching.
+
+### My Messages
+
+Back on the Activity tab, if you click on My Messages you get a list of all the comments and page links you have sent or received. A useful feature is the ability to search this list and use the link in the Subject column to navigate directly the corresponding page or comment.
+
+![image-20220321071522580](images/image-20220321071522580.png)
 
 ## How PartForge and Product Data Management (PDM) Systems Coexist
 
