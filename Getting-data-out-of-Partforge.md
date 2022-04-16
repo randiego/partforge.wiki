@@ -335,7 +335,19 @@ http://[PartForgeBaseUrl]/api/getactivity?typeobject_id=53&from=2016-01-01&to=20
 Return all changes made to the specific part:
 
 ```http
-http://[PartForgeBaseUrl]/api/getactivity?itemobject_id=45948
+http://[PartForgeBaseUrl]/api/getactivity?itemobject_id=45948&
+```
+
+Return only changes of the specified type where a new item was created or deleted (change codes = AIO, DIO) :
+
+```http
+http://[PartForgeBaseUrl]/api/getactivity?typeobject_id=1194&change_code=AIO,DIO
+```
+
+For a complete list of change codes, enter this:
+
+```http
+http://[PartForgeBaseUrl]/api/getactivity?change_code=?
 ```
 
 Note: Including multiple parameters at the same time narrows the search to return only results where all of the search parameters match. Also, you can use comma-separated values for itemobject_id, typeobject_id, user_id, and login_id to include results from all the these values.
