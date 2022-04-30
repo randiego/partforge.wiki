@@ -79,6 +79,14 @@ Below the Definition Header is the panel that shows the layout of the fields for
 
 This shows the positions of the fields, as well as the field names and types. This view can also include free-form text and images as well.
 
+#### Linked Procedure and Parts
+
+If this is a Part definition, then at the bottom of the left panel is a list of other Procedures and Parts that are linked to this Part by having it as a Component. You can create such Parts and Procedures directly from here by clicking Add Linked Procedure Definition or Add Linked Part Definition. You can also change the order of the linked Procedures by clicking the Change Procedure Order button. This is useful when you have many types of Procedures for a Part and you want to change their order in the [Add New Procedure Button List](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), as well as other places where all the procedures are presented. If you don't manually set the sort order, they will appear in Alphabetical order.
+
+![image-20220430163611570](images/image-20220430163611570.png)
+
+
+
 #### Definition Version History
 
 Right panel of the Definition view shows the version history. This is very similar to the timeline panel on the Part and Procedure pages.
