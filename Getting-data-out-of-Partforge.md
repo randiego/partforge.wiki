@@ -51,6 +51,14 @@ If your system administrator has enabled the API by setting the `enable_open_api
 
 To use the API calls using the documentation in this section you have to replace `http://[PartForgeBaseUrl]` with the Base URL from your own installation of PartForge. To know what your Base URL is, go to the Parts tab. The Base URL is the part of the address up to just before `/struct/itemlistview`. So, if you want to make the API call `http://[PartForgeBaseUrl]/api/getusers` to get a list of user IDs, replace `/struct/itemlistview` and everything to the right in your address bar with `/api/getusers`.
 
+Some of the calls in the following sections are illustrated with Python 3 examples. In each case, it is assumed that your source file imports the required packages and defines the PartForge base url with the following lines:
+
+```python
+from urllib.request import urlopen
+import json
+_baseURL = 'http://[PartForgeBaseUrl]/'
+```
+
 
 ### Get Serial Numbers
 
@@ -66,6 +74,16 @@ http://[PartForgeBaseUrl]/api/getserialnumbers?typeobject_id=35
 ```
 
 In the response, the key is the `itemobject_id` of the part and the value is the serial number.
+
+*Python 3 Example:*
+
+```python
+// check if my serial number is in the system
+serialnumbers = json.loads(urlopen(_baseURL + 'api/getserialnumbers?typeobject_id=35').read())['data']
+
+if "LP1K001" in serialnumbers.values():
+    print("my serial number exists!")
+```
 
 ### Get List of Valid Usernames
 
