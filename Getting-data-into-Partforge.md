@@ -222,7 +222,7 @@ If you are using PartForgeLink to upload or modify data on a Part object, then y
 
 - Note that the date/time formats are somewhat flexible and only require that .NET DataTime.TryParse and php strtotime() understand it. An example of where it is picky is the date order since `MM/DD/YYYY HH:MM` or `YYYY-MM-DD HH:MM` are fine, but *not* `MM-DD-YYYY HH:MM`.
 
-- Fields that contain general text, like the comment text field `<text><![CDATA[Pumping Curve Result Files.]]></text>`, usually need to be enclosed (as shown) in the standard XML "character data" wrapper. In this case you prefix your text with "`<![CDATA[```" and end it with "```]]>`". (In fact, bracketing the field values with "`<![CDATA[`" and end it with "`]]>`" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags".)
+- Fields that contain general text, like the comment text field `<text><![CDATA[Pumping Curve Result Files.]]></text>`, usually need to be enclosed (as shown) in the standard XML "character data" wrapper. In this case you prefix your text with "`<![CDATA[`" and end it with "`]]>`". In fact, bracketing the field values with "`<![CDATA[`" and end it with "`]]>`" is not special to text fields, rather it is part of the XML standard and allowed for any XML "tags". This can come in handy for file or path names with characters like `<`, `>`, or `&`.
 
 - For `attachment` type field uploads, you use place a `<comment>` tag inside the corresponding `<field>` tag like this:
 
@@ -235,7 +235,7 @@ If you are using PartForgeLink to upload or modify data on a Part object, then y
         <comment>
           <text><![CDATA[Battery Temperature Log.]]></text>
           <fileattachment>C:\MyDataLocation\Log_2020-10-02-0732.png</fileattachment>
-          <fileattachment>C:\MyDataLocation\Log_2020-10-02-0732.csv</fileattachment>
+          <fileattachment><![CDATA[C:\MyDataLocation\R&D_0732.csv]]></fileattachment>
         </comment>
       </field>
       ...

@@ -151,6 +151,12 @@ If you need to edit the Procedure, you can click on the blue link to open the Pr
 
 Once you are done editing, click on the breadcrumb (at the top) or the Serial Number of the Part to return to the Part View page.
 
+#### Procedure Dashboard
+
+Another way to view and add Procedures is from the Procedure Dashboard area on the left side of the page below the [Part Data (left panel)](#part-data-left-panel). In this area, the procedures are organized by type instead of a single [Timeline](#timeline-right-panel). There is Add button here for each procedure type.
+
+![image-20220622074656968](images/image-20220622074656968.png)
+
 ### Share a Link to a Part
 
 Click the button Link to Page to open the Link to This Page window:

@@ -290,6 +290,26 @@ If you save this Definition and preview what the user will see, this part of the
 
 ![image-20210829154539833](images/image-20210829154539833.png)
 
+### Adding Procedure Lists to the Form Layout
+
+If you have [linked Procedures](#versions-and-record-locators) associated with this Part, you have the option of showing these in your form layout by using the "add list of procedures" button at the bottom of the Layout Editor, or the "ins proc" button in one of the Tiles. This is a nice way to allow your user to add new Procedures at the same time they are filling out the form, using a logical top-to-bottom workflow. The alternative is that the user would first need to save the Part data, then add procedures using the [Add New Procedure Button](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part).
+
+When you click a button to add a procedure list to your Layout, a new editing block is inserted. 
+
+![image-20220622064636764](images/image-20220622064636764.png)
+
+This allows you to select which type of procedure you are inserting and if it is required.  Like with other fields, if you set Is Required to 1, *and* there are no procedures of this type entered for the Part, then your user will see a warning message. Using a Procedure List is the only way to require a user to enter one or more of a procedure. 
+
+When a user is creating a new part that has a Procedure List defined in the Form Layout, they will see an Add button like this:
+
+![image-20220622065625023](images/image-20220622065625023.png)
+
+After creating one or more procedures using the Add button, the new procedures will look like this:
+
+![image-20220622070107240](images/image-20220622070107240.png)
+
+If you have more than one type of procedure, you add them one at a time to your form definition.  For procedure types that you do not include in your form, they will still appear in the [Procedure Dashboard](Guide-for-Technician-Users#procedure-dashboard). A Procedure List will appear in either the form (as a Procedure List), or the Procedure Dashboard, but not both.
+
 ## Editing Definitions: Saving, Previewing, and Releasing
 
 Once you have finished your Part or Procedure Definition, click Save at the bottom of the Definition Editor. If you have not included all the defined fields and Components in the layout, or there is some other error, you will see a warning message. If you encounter a warning on saving, saying you didn't include one of the fields in your layout, you are given the option to ignore the warning. *Don't do it!* These messages are your friend and will help you avoid difficult-to-debug problems long after you have forgotten you ignored the warning.
