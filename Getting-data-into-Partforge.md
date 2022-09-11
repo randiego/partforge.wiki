@@ -53,7 +53,7 @@ The first step to making it possible to call your program from a form in PartFor
        pingtime_ms = re.search("Average = ([0-9]+)ms", out).group(1)
        print(out, pingtime_ms)
 
-       # prepare outut as a json response.
+       # prepare output as a json response.
        data = {}
        data["float_field1"] = pingtime_ms
        data["enum_field1"] = str(1)
