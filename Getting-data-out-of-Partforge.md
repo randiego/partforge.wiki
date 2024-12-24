@@ -130,6 +130,7 @@ Here are some alternative formats for the calls:
 -   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=sheet&use_internal_names=1`
     This is another variation on fmt=sheet where the name have the form "demo_part.item_serial_number" instead of "demo_part->Item Serial Number".
 -   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=pdf` for the PDF view of the part or procedure.
+-   `http://[PartForgeBaseUrl]/items/objects/10774?fmt=pdfnested` for the PDF view of the part or procedure that contains a concatenation of the PDF views of the entire subcomponent tree. It includes a table of contents for the first page.
 -   `http://[PartForgeBaseUrl]/items/objects/10774?max_depth=0` returns only fields from the current level (components are not expanded).
 -   `http://[PartForgeBaseUrl]/items/versions/11883` this (as well as all the above combinations) will return the item using the iv (item version) number instead of the io (item object) number. This is useful for referring to versions of an item that are not the current version.
 
