@@ -1,11 +1,11 @@
 # Guide for Engineering Users and Definition Authors
 
-This guide should be read by an engineer or product developer who is creating or modifying manufacturing and servicing documentation for a product. Before reading this guide, you should be familiar with the [PartForge Overview](Partforge-Overview#partforge-overview) and also the [Guide for Technician Users](Guide-for-Technician-Users#guide-for-technician-users) that describes the steps required for browsing PartForge and adding and modifying Part and Procedure data.
+This guide should be read by an engineer or product developer who is creating or modifying manufacturing and servicing documentation for a product. Before reading this guide, you should be familiar with the [PartForge Overview](1-Partforge-Overview#partforge-overview) and also the [Guide for Technician Users](4-Guide-for-Technician-Users#guide-for-technician-users) that describes the steps required for browsing PartForge and adding and modifying Part and Procedure data.
 
 ### Terminology for Authors
 
-* **Part**: This is an item in PartForge with a Serial Number. Parts are listed on the Parts tab and viewed in detail on the [Part View Page](Guide-for-Technician-Users#part-view-page). Parts normally represent real-world objects marked with serial number label.
-* **Procedure**: This is an item in PartForge that has a Disposition field and is "attached" to one or more Parts. It represents a test, calibration, or other activity performed on or with a Part. A Procedure does not have a Serial Number, but it always has at least one Component field that identifies an associated Part. Procedures are usually found in the [Timeline (right panel)](Guide-for-Technician-Users#timeline-right-panel) of the [Part View Page](Guide-for-Technician-Users#part-view-page) but are also listed on the Procedures tab.
+* **Part**: This is an item in PartForge with a Serial Number. Parts are listed on the Parts tab and viewed in detail on the [Part View Page](4-Guide-for-Technician-Users#part-view-page). Parts normally represent real-world objects marked with serial number label.
+* **Procedure**: This is an item in PartForge that has a Disposition field and is "attached" to one or more Parts. It represents a test, calibration, or other activity performed on or with a Part. A Procedure does not have a Serial Number, but it always has at least one Component field that identifies an associated Part. Procedures are usually found in the [Timeline (right panel)](4-Guide-for-Technician-Users#timeline-right-panel) of the [Part View Page](4-Guide-for-Technician-Users#part-view-page) but are also listed on the Procedures tab.
 * **Part and Procedure Definitions**: Definitions are the objects in PartForge that define the fields, layout, name, serialization rules (for Parts), and components for Parts and Procedures. Each Part and Procedure has a dedicated Type Definition field that identifies the specific Definition that it uses. Definitions are list on the Definitions tab and accessible from any Part or Procedure View page using the small Definition button.
 * **Data Dictionary**: The Data Dictionary is part of a Part or Procedure Definition and specifies the name, type, and other properties of each data field that will appear in a Part or Procedure.
 * **Component**: A Component is any Part reference that appears as one of the fields in a Part or Procedure. This is how linking is done between Procedures and Parts, and Part and other Parts in PartForge.
@@ -81,7 +81,7 @@ This shows the positions of the fields, as well as the field names and types. Th
 
 #### Linked Procedure and Parts
 
-If this is a Part definition, then at the bottom of the left panel is a list of other Procedures and Parts that are linked to this Part by having it as a Component. You can create such Parts and Procedures directly from here by clicking Add Linked Procedure Definition or Add Linked Part Definition. You can also change the order of the linked Procedures by clicking the Change Procedure Order button. This is useful when you have many types of Procedures for a Part and you want to change their order in the [Add New Procedure Button List](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), as well as other places where all the procedures are presented. If you don't manually set the sort order, they will appear in Alphabetical order.
+If this is a Part definition, then at the bottom of the left panel is a list of other Procedures and Parts that are linked to this Part by having it as a Component. You can create such Parts and Procedures directly from here by clicking Add Linked Procedure Definition or Add Linked Part Definition. You can also change the order of the linked Procedures by clicking the Change Procedure Order button. This is useful when you have many types of Procedures for a Part and you want to change their order in the [Add New Procedure Button List](4-Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), as well as other places where all the procedures are presented. If you don't manually set the sort order, they will appear in Alphabetical order.
 
 ![image-20220430163611570](images/image-20220430163611570.png)
 
@@ -127,7 +127,7 @@ As described above, you defined the type of serial number using the dropdown in 
 
 ![image-20210823081141490](images/image-20210823081141490.png)
 
-Configuring the Serial Number using one of the types, specifies how the user will need to enter numbers and if the [get next available button](Guide-for-Technician-Users#adding-a-new-part-with-a-new-serial-number) functionality exists. Regardless of the type of serial number selected, all the serial numbers for a given part type (even with multiple Aliases) must be unique. However, the serialization scheme can be the same (same prefix, format, etc) for different Parts. In this section we describe the three main ways to configure a Serial Number.
+Configuring the Serial Number using one of the types, specifies how the user will need to enter numbers and if the [get next available button](4-Guide-for-Technician-Users#adding-a-new-part-with-a-new-serial-number) functionality exists. Regardless of the type of serial number selected, all the serial numbers for a given part type (even with multiple Aliases) must be unique. However, the serialization scheme can be the same (same prefix, format, etc) for different Parts. In this section we describe the three main ways to configure a Serial Number.
 
 #### Simple Prefix
 
@@ -181,7 +181,7 @@ Click the add button at the bottom of the table or click one of the edit buttons
 
 To select other types, use the type selector at the top to select the data type for this field. A description of the type is presented at the top of this form. Use this to "shop" for the right data type to use.
 
-Below the Type is the **Name** field. Names for fields are always entered as lower-case words separated by underscores and limited to less than 80 characters. No other characters are allowed. For example if you have a field for power supply voltage, you would use a name like `power_supply_voltage`. This  name is used internally in PartForge for storing and accessing values. If you use the [API for accessing data items](Getting-data-out-of-Partforge#the-application-programming-interface-api), or the [PartForgeLink program](Getting-data-into-Partforge#partforgelink-usage) for importing data, you will always be referring to the field called `power_supply_voltage` in this example.
+Below the Type is the **Name** field. Names for fields are always entered as lower-case words separated by underscores and limited to less than 80 characters. No other characters are allowed. For example if you have a field for power supply voltage, you would use a name like `power_supply_voltage`. This  name is used internally in PartForge for storing and accessing values. If you use the [API for accessing data items](7-Getting-data-out-of-Partforge#the-application-programming-interface-api), or the [PartForgeLink program](6-Getting-data-into-partforge#partforgelink-usage) for importing data, you will always be referring to the field called `power_supply_voltage` in this example.
 
 All field properties have a description below the property name giving a description of how the property works. That blurb is normally the main documentation for that property.
 
@@ -195,7 +195,7 @@ The first few properties shown in the example above are normally common to all d
 
 * **caption**: The Caption is where you are free to give this item a more user-friendly name than the lower-case, underscored one. If you leave the caption field blank, the system will assume you want to auto-generate a Caption by capitalizing each word in the name and replacing the underscores with blanks. In this example, the Caption generated would be "Power Supply Voltage". But if you wanted the user to see something different like "V<sub>PS</sub>" then you could enter `V<sub>PS</sub>` instead. HTML and [special characters](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references) are allowed in Captions.
 * **subcaption**: This specifies additional descriptive information that appears below the caption in smaller print that is useful for someone to know what  the field means.
-* **editinstructions**: This field is used to include instructions that appear under the input box in the edit form. Unlike the subcaption, this field does *not* show up if you are only viewing a Part. It only shows when you are editing it. So make sure it contains instructions useful for the person inputting the value, but not for someone just viewing the data. This field can contain HTML, including buttons for [advanced techniques like calling an external webserver](Getting-data-into-partforge#adding-the-fetch-button-to-your-partforge-definition).
+* **editinstructions**: This field is used to include instructions that appear under the input box in the edit form. Unlike the subcaption, this field does *not* show up if you are only viewing a Part. It only shows when you are editing it. So make sure it contains instructions useful for the person inputting the value, but not for someone just viewing the data. This field can contain HTML, including buttons for [advanced techniques like calling an external webserver](6-Getting-data-into-partforge#adding-the-fetch-button-to-your-partforge-definition).
 * **required**: Setting this to 1 will tell the user this field is required. It then generates a warning message for the user if they leave it blank. The warning message is followed-up with a question asking the user to Save Anyway?
   ![image-20210827063248156](images/image-20210827063248156.png)
   The reason for allowing the user to continue after a warning is that there is almost always a legitimate reason why a user can't fill out a field. It is much better to collect all the other data in the form than nothing at all, or worse, have a fake value entered for the field. A missing *required* value in the saved data will be hard to missing since it will get a red background and look something like this:
@@ -210,7 +210,7 @@ There are a number of other properties that depend on the Data Type.
 
 The following data types are available in the Dictionary Editor.
 
-* **attachment**: This gives a place to attach documents and photos directly in the form. It presents an Add Attachment button that behaves like the [Add Comment or Attachments](Guide-for-Technician-Users#adding-comments-files-and-photos) button in the Time-line.  However instead of placing the comment into the Time-line, it appears in the form labeled with the caption and subcaption. The comment that is entered by the user serves as additional text that appears under the attachments. Photos appear in gallery thumbnails, while files are links. You can use the *minimum* and *maximum* properties to require a certain number of documents to be attached.
+* **attachment**: This gives a place to attach documents and photos directly in the form. It presents an Add Attachment button that behaves like the [Add Comment or Attachments](4-Guide-for-Technician-Users#adding-comments-files-and-photos) button in the Time-line.  However instead of placing the comment into the Time-line, it appears in the form labeled with the caption and subcaption. The comment that is entered by the user serves as additional text that appears under the attachments. Photos appear in gallery thumbnails, while files are links. You can use the *minimum* and *maximum* properties to require a certain number of documents to be attached.
 * **boolean**: This shows Yes and No Radio buttons in the input form. The user can also leave both buttons unselected to leave the question unanswered (if not required). Since the internal values for Yes and No are 1 and 0, you can use the *minimum* and *maximum* properties to require a Yes or No Answer. For example, if the question you are asking the user should be answer "Yes", then you can set both minimum and maximum properties to 1.
 * **calculated**: This data type is automatically calculated from other input fields in  your form. It is not editable directly by the user but is instead  computed automatically from other fields in your Definition using the formula in the *expression* parameter. When entering the expression, enclose the names of other fields in brackets. For example, the  expression `sqrt([myfield1]^2 + [myfield2]^2)` refers to the data  dictionary fields `myfield1` and `myfield2`. Test your expression using the  Preview button after saving your Definition. Here are the allowed functions:  +, -, *, /, ^, %, sin, sinh, arcsin, asin, arcsinh, asinh, cos, cosh, arccos, acos,  arccosh, acosh, tan, tanh, arctan, atan, arctanh, atanh, sqrt, abs, ln,  log, pi, e.
 * **component_subfield**: If you have any Components defined, this data type can be used to  represent a field within one of the Components. This provides a  convenient way for the user to edit the fields within one of the  associated Components as if it were part of this record. Changes made  to this field by the user will force a new version of the associated  Component. You must select the Component using the *component_name* property then select the fieldname within that Component using the *component_subfield* property. If the Component you are referencing can be more than one type, then you have to identify which type using the *embedded_in_typeobject_id* property.
@@ -244,7 +244,7 @@ An important feature of Components is that you are not limited to selecting a Co
 
 ### Using Components to Link Procedures to Parts
 
-As described in the [Technician User Guide](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), a user normally adds a procedure by clicking the Add New Procedure button on the [Part View page](Guide-for-Technician-Users#part-view-page):
+As described in the [Technician User Guide](4-Guide-for-Technician-Users#adding-a-new-procedure-to-a-part), a user normally adds a procedure by clicking the Add New Procedure button on the [Part View page](4-Guide-for-Technician-Users#part-view-page):
 
 ![image-20210828163223186](images/image-20210828163223186.png)
 
@@ -292,7 +292,7 @@ If you save this Definition and preview what the user will see, this part of the
 
 ### Adding Procedure Lists to the Form Layout
 
-If you have [linked Procedures](#versions-and-record-locators) associated with this Part, you have the option of showing these in your form layout by using the "add list of procedures" button at the bottom of the Layout Editor, or the "ins proc" button in one of the Tiles. This is a nice way to allow your user to add new Procedures at the same time they are filling out the form, using a logical top-to-bottom workflow. The alternative is that the user would first need to save the Part data, then add procedures using the [Add New Procedure Button](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part).
+If you have [linked Procedures](#versions-and-record-locators) associated with this Part, you have the option of showing these in your form layout by using the "add list of procedures" button at the bottom of the Layout Editor, or the "ins proc" button in one of the Tiles. This is a nice way to allow your user to add new Procedures at the same time they are filling out the form, using a logical top-to-bottom workflow. The alternative is that the user would first need to save the Part data, then add procedures using the [Add New Procedure Button](4-Guide-for-Technician-Users#adding-a-new-procedure-to-a-part).
 
 When you click a button to add a procedure list to your Layout, a new editing block is inserted. 
 
@@ -308,7 +308,7 @@ After creating one or more procedures using the Add button, the new procedures w
 
 ![image-20220622070107240](images/image-20220622070107240.png)
 
-If you have more than one type of procedure, you add them one at a time to your form definition.  For procedure types that you do not include in your form, they will still appear in the [Procedure Dashboard](Guide-for-Technician-Users#procedure-dashboard). A Procedure List will appear in either the form (as a Procedure List), or the Procedure Dashboard, but not both.
+If you have more than one type of procedure, you add them one at a time to your form definition.  For procedure types that you do not include in your form, they will still appear in the [Procedure Dashboard](4-Guide-for-Technician-Users#procedure-dashboard). A Procedure List will appear in either the form (as a Procedure List), or the Procedure Dashboard, but not both.
 
 ## Editing Definitions: Saving, Previewing, and Releasing
 
@@ -352,7 +352,7 @@ Notice also that this sequence appears at the end of the address that you get wh
 
 Below the "io/22" on the Part Page, there is the alternate locator "iv/46". This is the Item *Version* locator. If you enter this string ("iv/46") into the search bar, you will be taken to this specific version of the Part even if it is no longer the most recent version. When you edit the Part, the Item Version number will change, but the Item Object number will stay the same ("io/22" in this case). Normally, you  would use the Item Object number ("io/22") to locate and refer to a Part or Procedure. In fact, if you just enter "22" into a search box, it will assume you mean "io/22".
 
-The easiest way to time-travel to earlier versions on the Part page is to use the [Timeline panel](Guide-for-Technician-Users#timeline-right-panel) on the right and click on one of the radio buttons (circles) next to a version entry (wrench icon):
+The easiest way to time-travel to earlier versions on the Part page is to use the [Timeline panel](4-Guide-for-Technician-Users#timeline-right-panel) on the right and click on one of the radio buttons (circles) next to a version entry (wrench icon):
 
 ![image-20210819082042713](images/image-20210819082042713.png)
 
@@ -378,7 +378,7 @@ When you start watching a Definition, you will get notified of any changes to th
 
 ### Watching a Single Part or Procedure
 
-If you are only interested in monitoring one single instance of a Part or Procedure and not all of them, you can use the Watch button for that item at the top of a [Part or Procedure page](Guide-for-Technician-Users#part-view-page). Clicking Watch gives you the "When something changes" dialog for this item.
+If you are only interested in monitoring one single instance of a Part or Procedure and not all of them, you can use the Watch button for that item at the top of a [Part or Procedure page](4-Guide-for-Technician-Users#part-view-page). Clicking Watch gives you the "When something changes" dialog for this item.
 
 ![image-20210829215346892](images/image-20210829215346892.png)
 
@@ -392,7 +392,7 @@ The "Showing:" dropdown at the top of the table allows you to select, your Watch
 
 ![image-20210830224552145](images/image-20210830224552145.png)
 
-A handy shortcut for viewing a user's activity is to go to the [User Page](System-Administration-and-User-Management#manage-user-settings) for a user and click the Show Activity button. For example, if you are viewing a Part, click a name in the [Timeline panel](Guide-for-Technician-Users#timeline-right-panel), then click Show Activity and in two clicks, you will be view that user's activity:
+A handy shortcut for viewing a user's activity is to go to the [User Page](3-System-Administration-and-User-Management#manage-user-settings) for a user and click the Show Activity button. For example, if you are viewing a Part, click a name in the [Timeline panel](4-Guide-for-Technician-Users#timeline-right-panel), then click Show Activity and in two clicks, you will be view that user's activity:
 
 ![image-20210830224939244](images/image-20210830224939244.png)
 
@@ -421,10 +421,10 @@ PartForge has some obvious overlap with traditional PDM systems.  PDM systems ar
 
 ## Quality Control (QC) Checks
 
-While there is no special functionality in PartForge for handling QC inspections, a QC signoff can be easily be incorporated by simply having a QC inspector log in to PartForge and add a short "QC Inspected" [comment](Guide-for-Technician-Users#adding-comments-files-and-photos) on the Part Page.
+While there is no special functionality in PartForge for handling QC inspections, a QC signoff can be easily be incorporated by simply having a QC inspector log in to PartForge and add a short "QC Inspected" [comment](4-Guide-for-Technician-Users#adding-comments-files-and-photos) on the Part Page.
 
 A slightly more elaborate type inspection would be to include questions in your Part Definition that must be answered as part of an inspection step. Your QC inspector uses the Edit button to answer the QC questions that are in the Part form. This could be in the form of Yes/No questions (booleans) in a checklist. As with any changes, PartForge automatically time-stamps the changes and keeps track of the person answering these questions.
 
-An even more elaborate version of this would be to have a dedicated QC Inspection Procedure added to the Part. The QC inspector would use the [Add New Procedure](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown on the Part Page. This could be suitable for more elaborate inspections. This has the benefit of have the built-in disposition field available.
+An even more elaborate version of this would be to have a dedicated QC Inspection Procedure added to the Part. The QC inspector would use the [Add New Procedure](4-Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown on the Part Page. This could be suitable for more elaborate inspections. This has the benefit of have the built-in disposition field available.
 
 All of these techniques depend on the inspector logging in with their own credentials.

@@ -1,12 +1,12 @@
 # PartForge Guide
 
-* [PartForge Overview](Partforge-Overview)
-* [Installing PartForge](Installing-PartForge)
-* [System Administration and User Management](System-Administration-and-User-Management)
-* [Guide for Technician Users](Guide-for-Technician-Users)
-* [Guide for Engineering Users and Definition Authors](Guide-for-Engineers-Definition-Authors)
-* [Getting Data Into PartForge](Getting-data-into-Partforge)
-* [Getting Data Out of PartForge](Getting-data-out-of-Partforge)
+* [PartForge Overview](1-Partforge-Overview)
+* [Installing PartForge](2-Installing-PartForge)
+* [System Administration and User Management](3-System-Administration-and-User-Management)
+* [Guide for Technician Users](4-Guide-for-Technician-Users)
+* [Guide for Engineering Users and Definition Authors](5-Guide-for-Engineers-Definition-Authors)
+* [Getting Data Into PartForge](6-Getting-data-into-Partforge)
+* [Getting Data Out of PartForge](7-Getting-data-out-of-Partforge)
 
 # Screenshots
 

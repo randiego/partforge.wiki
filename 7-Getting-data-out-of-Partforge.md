@@ -29,9 +29,9 @@ If you click on a link to open the csv file, there are columns for each of the f
   * **Last Change**: Time of most recent change of any kind.
   * **Changed By**: The person's name who change anything.
   * **user_id**: The login name of  Changed By person.
-  * **itemobject_id**: The Item Object ID (see [Versions and History](Guide-for-Engineers-Definition-Authors#versions-and-history) )
-  * **itemversion_id**: The Item Version ID (see [Versions and History](Guide-for-Engineers-Definition-Authors#versions-and-history) )
-  * **typeversion_id**: The Type Version ID (see the Type Version number explanaion in [The Definition View Page](Guide-for-Engineers-Definition-Authors#the-definition-view-page))
+  * **itemobject_id**: The Item Object ID (see [Versions and History](5-Guide-for-Engineers-Definition-Authors#versions-and-history) )
+  * **itemversion_id**: The Item Version ID (see [Versions and History](5-Guide-for-Engineers-Definition-Authors#versions-and-history) )
+  * **typeversion_id**: The Type Version ID (see the Type Version number explanaion in [The Definition View Page](5-Guide-for-Engineers-Definition-Authors#the-definition-view-page))
 * Component Fields like
   * **Camera(to/1)**: This column contains the Serial Number of the camera component. The "to/1" means that the type object ID of the component is 1.
   * **camera(to/1)->Manufacturer Serial Number**: The arrow notation "->" has the component name to the left and the field within that component on the right.
@@ -41,7 +41,7 @@ If you click on a link to open the csv file, there are columns for each of the f
 
 ## The Application Programming Interface (API)
 
-If your system administrator has enabled the API by setting the `enable_open_api` configuration parameter (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)), you can use web calls from Python or other programs to retrieve [JSON](https://en.wikipedia.org/wiki/JSON) strings containing most of the viewable content in PartForge. This  is an important feature for many automation tasks like:
+If your system administrator has enabled the API by setting the `enable_open_api` configuration parameter (see [System Configuration File](3-System-Administration-and-User-Management#system-configuration-file-configphp)), you can use web calls from Python or other programs to retrieve [JSON](https://en.wikipedia.org/wiki/JSON) strings containing most of the viewable content in PartForge. This  is an important feature for many automation tasks like:
 
 * Performing a deep analysis of existing data in PartForge that involves traversing relationships between Parts.
 * Helping an automated test script build a list of valid serial numbers and other values for edit checking user input. You can retrieve a list of all the serial numbers for a given type and use the list to check if the technician entered a valid serial number.
@@ -284,7 +284,7 @@ If you want to get all comments for a Type, you can use
 http://[PartForgeBaseUrl]/items/comments?typeobject_id=112&get_info=1
 ```
 
-By default, these queries each return comments that appear in the [Timeline (Right Panel)](Guide-for-Technician-Users#timeline-right-panel) on the Part View Page. If you want to return the comments and attachments associated with `attachment` type fields, add the parameter `is_fieldcomment=1`. You can limit this to the name of a specific attachment field with the parameter `field_name=MYFIELDNAME`.
+By default, these queries each return comments that appear in the [Timeline (Right Panel)](4-Guide-for-Technician-Users#timeline-right-panel) on the Part View Page. If you want to return the comments and attachments associated with `attachment` type fields, add the parameter `is_fieldcomment=1`. You can limit this to the name of a specific attachment field with the parameter `field_name=MYFIELDNAME`.
 
 ### Get All Documents for a Specific ItemObject Id
 

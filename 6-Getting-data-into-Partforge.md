@@ -4,9 +4,9 @@ There are many ways to get data into PartForge. This reflects the many different
 
 ## Directly Entering Data Into Forms
 
-This is probably the most common way to enter data. A user simply logs in and clicks on either the Parts or the Procedures link at the top and then locates the part type and clicks New. The user fills in a form and clicks Save New. See the [guide for adding new Parts](Guide-for-Technician-Users#adding-a-new-part-with-a-new-serial-number).
+This is probably the most common way to enter data. A user simply logs in and clicks on either the Parts or the Procedures link at the top and then locates the part type and clicks New. The user fills in a form and clicks Save New. See the [guide for adding new Parts](4-Guide-for-Technician-Users#adding-a-new-part-with-a-new-serial-number).
 
-A variation on this is the dedicated [Data Terminal station](System-Administration-and-User-Management#using-the-data-terminal-user-type) that is meant to be communal. For example, if there is test station that is used by many people during the day to enter data that you might normally use a log book for, then you can setup a PartForge user type of Data Terminal. This type of user can be configured to only interact with a small subset of Parts and Procedures. The terminal is logged-in with a communal username and password and normally stays logged-in continuously. When you enter data, you are asked to select your user ID (honor system) from a dropdown.
+A variation on this is the dedicated [Data Terminal station](3-System-Administration-and-User-Management#using-the-data-terminal-user-type) that is meant to be communal. For example, if there is test station that is used by many people during the day to enter data that you might normally use a log book for, then you can setup a PartForge user type of Data Terminal. This type of user can be configured to only interact with a small subset of Parts and Procedures. The terminal is logged-in with a communal username and password and normally stays logged-in continuously. When you enter data, you are asked to select your user ID (honor system) from a dropdown.
 
 ## Entering Form Data with a USB Input Device
 
@@ -102,7 +102,7 @@ The first step to making it possible to call your program from a form in PartFor
 
 Now that you have a webservice running, you need to add something for your user to click in PartForge.
 
-1. Go to the Definition editor in PartForge, Edit the definition and [add a new item to the Data Dictionary](Guide-for-Engineers-Definition-Authors#editing-definitions-data-dictionary).
+1. Go to the Definition editor in PartForge, Edit the definition and [add a new item to the Data Dictionary](5-Guide-for-Engineers-Definition-Authors#editing-definitions-data-dictionary).
    ![image-20210208071127698](images/image-20210208071127698.png)
 
 2. Create a field with the name ```float_field1```. In the ```editinstructions``` box for the dictionary entry, add a button by entering the html snippet
@@ -118,7 +118,7 @@ The reason we are adding this to the ```editinstructions``` field is so that thi
 
 3. Click done, then add it to the form layout, and save the changes to your Definition.
 
-4. Back on the [Definition View page](Guide-for-Engineers-Definition-Authors#the-definition-view-page), click the Preview button to open a testing version of the form. You will see your button:
+4. Back on the [Definition View page](5-Guide-for-Engineers-Definition-Authors#the-definition-view-page), click the Preview button to open a testing version of the form. You will see your button:
    ![image-20210208072720101](images/image-20210208072720101.png)
 
 5. If you click Fetch Data, this will open up an import dialog that will contact the server and return the results:
@@ -171,7 +171,7 @@ PartForgeLink works like this:
 
    This is a test Procedure that  has three custom fields: *hover_test*, *low_battery_test*, and *post_hover_battery_temperature*. The Procedure is linked to a Drone object through the Component named *drone*. This means that you normally create this Procedure from the *drone* page.
 
-   To enter this manually, you would normally go to the page for drone serial number XTD001 and select Add Flight Test from the [Add New Procedure](Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown. The input form looks like this:
+   To enter this manually, you would normally go to the page for drone serial number XTD001 and select Add Flight Test from the [Add New Procedure](4-Guide-for-Technician-Users#adding-a-new-procedure-to-a-part) dropdown. The input form looks like this:
 
     ![image-20201002073333571](images/image-20201002073333571.png)
 
@@ -249,7 +249,7 @@ If you want to add a new comment or attachment to an existing Part, include the 
 
   If the definition for this object has a field called `my_logfile_field` of the type `attachment` then the comment text and the two files will be uploaded to that field.
   
-- If you use the tag `<force_new_object_or_version>` in the `<header>` section, you can update existing procedures versions instead of creating a new procedure. To do this, you include `<force_new_object_or_version>version</force_new_object_or_version>` in the header section of your `pforgex` file along with an `<itemobject_id>` tag containing the ID of the procedure you want to update. You may need to use the [Serial Number API Call](Getting-data-out-of-Partforge#get-serial-numbers) and the [Get Procedures API Call](Getting-data-out-of-Partforge#get-all-comments-for-a-specific-itemobject-id-or-typeobject-id) to get the right itemobject_id.
+- If you use the tag `<force_new_object_or_version>` in the `<header>` section, you can update existing procedures versions instead of creating a new procedure. To do this, you include `<force_new_object_or_version>version</force_new_object_or_version>` in the header section of your `pforgex` file along with an `<itemobject_id>` tag containing the ID of the procedure you want to update. You may need to use the [Serial Number API Call](7-Getting-data-out-of-Partforge#get-serial-numbers) and the [Get Procedures API Call](7-Getting-data-out-of-Partforge#get-all-comments-for-a-specific-itemobject-id-or-typeobject-id) to get the right itemobject_id.
 
 ### Advanced Technique: Locking and Adding Custom Error Messages to Uploaded Fields
 

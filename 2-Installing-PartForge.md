@@ -4,7 +4,7 @@ PartForge requires a modern version of PHP, MariaDB/MySQL, and the Apache webser
 
 ## Security Considerations
 
-Before installing PartForge, you should consider the security implications. PartForge is intended for use inside a trusted network (an intranet). It has an API that is not password protected. It is protected only by virtue of having no web GUI and by the fact that the API is primarily meant for viewing existing data and adding Parts and Procedures, but not changing existing Parts and Procedures. If it does need to appear on an internet-facing server, you should disable the API using the `enable_open_api` parameter (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)).
+Before installing PartForge, you should consider the security implications. PartForge is intended for use inside a trusted network (an intranet). It has an API that is not password protected. It is protected only by virtue of having no web GUI and by the fact that the API is primarily meant for viewing existing data and adding Parts and Procedures, but not changing existing Parts and Procedures. If it does need to appear on an internet-facing server, you should disable the API using the `enable_open_api` parameter (see [System Configuration File](3-System-Administration-and-User-Management#system-configuration-file-configphp)).
 
 ## Installing PartForge on Windows
 
@@ -91,7 +91,7 @@ All these parameters can be changed later by editing the /partforge/config.php f
 
 ### Configure the Mailer
 
-In order to receive change notifications for parts and procedures and to handle user account requests, you need to identify an SMTP mail server. To do this, edit `/partforge/config.php` (see [System Configuration File](System-Administration-and-User-Management#system-configuration-file-configphp)) and uncomment and define the parameters for `phpmailer_host` and `phpmailer_port`. For the mailer host, enter the name (or IP address) of your SMTP server:
+In order to receive change notifications for parts and procedures and to handle user account requests, you need to identify an SMTP mail server. To do this, edit `/partforge/config.php` (see [System Configuration File](3-System-Administration-and-User-Management#system-configuration-file-configphp)) and uncomment and define the parameters for `phpmailer_host` and `phpmailer_port`. For the mailer host, enter the name (or IP address) of your SMTP server:
 
 ![Define SMTP Server Address](images/windows-install-11.PNG)
 

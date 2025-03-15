@@ -2,7 +2,7 @@
 
 ## Server Administration
 
-Details about the configuration of the server, including file locations and database connection information can be found in the documentation for [Installing PartForge](Installing-PartForge#installing-partforge). This section focuses instead on day-to-day server maintenance tasks.
+Details about the configuration of the server, including file locations and database connection information can be found in the documentation for [Installing PartForge](2-Installing-PartForge#installing-partforge). This section focuses instead on day-to-day server maintenance tasks.
 
 ### System Configuration File (config.php)
 
@@ -49,7 +49,7 @@ The easiest way to email all users is to
 The PartForge application stores site-specific data in the following locations:
 
 - **Documents Directory**: This is where all the uploaded files and images are stored. The default location is `<installdir>/documents/`, but the exact location is determined by the [Configuration Settings](#system-configuration-file-configphp) `document_path_base` and `document_directory`.
-- **MySQL/MariaDB Database**: The PartForge database contains all the metadata and the complete structure of your PartForge installation. The connection details for your installation are also found your `config.php` file and were setup as part of the original [Installation Process](Installing-PartForge#installing-partforge). The exact location of the data on the file system will depend on the operating system and configuration. If you installed a WAMPServer in Windows, you might find it here: `C:\wamp64\bin\mysql\mysqlX.X.XX\data` for example. On Centos, a typical location would be here: `/var/lib/mysql`. You will know it's the right place if one the subdirectories has the same name as the PartForge database (for example, `partforgedb`) .
+- **MySQL/MariaDB Database**: The PartForge database contains all the metadata and the complete structure of your PartForge installation. The connection details for your installation are also found your `config.php` file and were setup as part of the original [Installation Process](2-Installing-PartForge#installing-partforge). The exact location of the data on the file system will depend on the operating system and configuration. If you installed a WAMPServer in Windows, you might find it here: `C:\wamp64\bin\mysql\mysqlX.X.XX\data` for example. On Centos, a typical location would be here: `/var/lib/mysql`. You will know it's the right place if one the subdirectories has the same name as the PartForge database (for example, `partforgedb`) .
 - **Configuration File**: The file `<installdir>/config.php` described above contains the unique configuration of your PartForge installation.
 
 For disaster recovery, you only need to have a copy of these three items to rebuild your PartForge installation.
@@ -205,7 +205,7 @@ The permissions structure for PartForge is simple with only 5 types of users, ea
 
 - *Guest* users can log in and view everything, including the User tab which lists all users of the system. This type of user cannot change anything, including their own account contact information. 
 - *Technician* type users have the ability to view everything like the Guest user, but can also add and edit Parts and Procedures and associated comments. Most users will be this type.
-- *Engineer/Author* type users have the capabilities of the Technician user, plus the ability to add, edit, and release [Part and Procedure Definitions](Guide-for-Engineers-Definition-Authors#the-definition-view-page).
+- *Engineer/Author* type users have the capabilities of the Technician user, plus the ability to add, edit, and release [Part and Procedure Definitions](5-Guide-for-Engineers-Definition-Authors#the-definition-view-page).
 - *Administrator* type users have the highest level of permissions, including the ability to create and edit accounts, perform advanced operations like deleting and editing data past it's editing grace period, and even the ability to masquerade as other users. These users also participate in the User management workflow. A good policy is to have 2 or 3 users of this type to cover account approvals.
 - *Data Terminal* type users are for communal work stations or automated processes, individual users. This user type will be described in more detail [down below](#using-the-data-terminal-user-type).
 
