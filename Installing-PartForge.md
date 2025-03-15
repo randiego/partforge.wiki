@@ -47,15 +47,15 @@ From the WAMP pop-up menu, add an alias so that http://localhost/partforge/ poin
 
 From the WAMP menu, edit the alias you just created and replace the lines inside the `<Directory ...> </Directory>` tag with the following lines:
 ```
-Options Indexes FollowSymLinks MultiViews
-AllowOverride none
-Order allow,deny
-Allow from all
+Options -Indexes +FollowSymLinks +MultiViews
+AllowOverride All
+Require all granted
+
 RewriteEngine on
 RewriteCond %{SCRIPT_FILENAME} !-f
 RewriteCond %{SCRIPT_FILENAME} !-d
 RewriteCond %{REQUEST_URI} ^/partforge
-RewriteRule ^(.*)$ /partforge/index.php/$1
+RewriteRule ^(.*)$ /partforge/index.php/$1 [L]
 ```
 Be sure to keep the original Alias line and Directory start and close tags.
 
