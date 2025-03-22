@@ -142,8 +142,6 @@ These examples get the Definition information for a Part or Procedure `to/128`. 
 http://[PartForgeBaseUrl]/types/objects/128
 ```
 
-
-
 ``` javascript
  {"typeversion_id":"749","typeobject_id":"128","type_part_number":"_DEMOPART","type_description":"Demo Part",
  "effective_date":"2015-03-25 10:48:00","user_id":"65","login_id":"jterry","record_created":"2015-03-25 10:50:14",
@@ -171,6 +169,13 @@ Here are some alternative formats:
 -   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3` drill in to three levels of the Components.
 -   `http://[PartForgeBaseUrl]/types/objects/128?max_depth=3&show_linked_procedures=1` This is the same as the json output with the addition of an element called "linked_procedures" which includes all the Definition information for each of the linked Procedures. This example contains the same basic information as the `fmt=pdf&show_linked_procedures=1` case above.
 -   `http://[PartForgeBaseUrl]/types/versions/749` This (as well as all the above combinations) will return the Definition information using the version number (tv number) instead of the most recent version. This is useful for referring to versions of a Definition that are not the current version.
+
+If you don't have either the `typeobject_id` or `typeversion_id`, you can get them using calls like the following:
+
+* `http://[PartForgeBaseUrl]/types/objects/` returns a list of all `typeobject_id`s in the system.
+* `http://[PartForgeBaseUrl]/types/objects?part_number=MYPARTNUMBER` returns the `typeobject_id` given the part number. Using a wild card like ` MYPARTN%` will return a list of all `typeobject_id`s starting with `MYPARTN`.
+* If you want versions of the definitions, then `http://[PartForgeBaseUrl]/types/versions/?part_number=MYPARTNUMBER` returns all `typeversion_id`s associated with this part number.
+* `http://[PartForgeBaseUrl]/types/versions/?typeobject_id=128` returns of list of `typeversion_id`s for this given`typeobject_id`.
 
 ### Get PDF Version of Item Page
 
