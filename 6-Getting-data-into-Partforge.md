@@ -89,7 +89,7 @@ The first step to making it possible to call your program from a form in PartFor
    The IP address 127.0.0.1 corresponds to the address of the computer your browser is running on. You could also set up this flask server to run on a completely separate computer. In that case, you would want to ensure that a fixed IP address has been assigned to that machine by your administrator. Also, the port number (5000) is the default for flask, but that can be changed if needed. Finally, regarding the path "/1" at the end of the address, you can add additional paths to your server by adding functions like so:
 
    ```python
-   @app.route('/measurernoise')
+   @app.route('/measurenoise')
    def myhandler_measurenoise():
        ...
    ```
