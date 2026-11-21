@@ -41,7 +41,7 @@ If you click on a link to open the csv file, there are columns for each of the f
 
 ## The Application Programming Interface (API)
 
-If your system administrator has enabled the API by setting the `enable_open_api` configuration parameter (see [System Configuration File](3-System-Administration-and-User-Management#system-configuration-file-configphp)), you can use web calls from Python or other programs to retrieve [JSON](https://en.wikipedia.org/wiki/JSON) strings containing most of the viewable content in PartForge. This  is an important feature for many automation tasks like:
+PartForge provides API calls that Python and other programs can use to retrieve [JSON](https://en.wikipedia.org/wiki/JSON) containing most of the viewable content. If your system administrator has enabled open access with `enable_open_api` (see [System Configuration File](3-System-Administration-and-User-Management#system-configuration-file-configphp)), the calls do not require a login. Otherwise, authenticate as described below and send the returned bearer token with your requests. The API is useful for tasks like:
 
 * Performing a deep analysis of existing data in PartForge that involves traversing relationships between Parts.
 * Helping an automated test script build a list of valid serial numbers and other values for edit checking user input. You can retrieve a list of all the serial numbers for a given type and use the list to check if the technician entered a valid serial number.
@@ -56,7 +56,61 @@ Some of the calls in the following sections are illustrated with Python 3 exampl
 ```python
 from urllib.request import urlopen
 import json
-_baseURL = 'http://[PartForgeBaseUrl]/'
+_baseURL = 'https://[PartForgeBaseUrl]/'
+```
+
+### Authenticate an API Client
+
+To log in without the browser login form, send a JSON `POST` request to `/api/authenticate` with your PartForge `login_id` and password. The endpoint is available whether `enable_open_api` is true or false. Even when open API access is enabled, an external application can use this call to verify that a person has a valid PartForge login and obtain their `login_id`. Use HTTPS except on a local test installation.
+
+```http
+POST https://[PartForgeBaseUrl]/api/authenticate
+Content-Type: application/json
+
+{"login_id":"your-login-id","password":"your-password"}
+```
+
+On success, the response is HTTP 200 with JSON like this:
+
+```json
+{"login_id":"your-login-id","access_token":"...","token_type":"Bearer"}
+```
+
+Send the token in the `Authorization` header on later API requests, including requests to `/items` and `/types` endpoints:
+
+```http
+GET https://[PartForgeBaseUrl]/api/getusers
+Authorization: Bearer <access_token>
+```
+
+The token is currently the PHP session ID. Keep it secret and do not put it in a URL. It stops working when the session expires or is logged out. Incorrect credentials return HTTP 401. Accounts with a temporary password must change it through the normal browser login flow before using this endpoint. Authentication does not change which API actions your account is allowed to use. When `enable_open_api` is true, API calls remain available without a token.
+
+*Python 3 example:*
+
+```python
+from getpass import getpass
+from urllib.request import Request, urlopen
+import json
+
+credentials = json.dumps({
+    'login_id': input('Login ID: '),
+    'password': getpass('Password: '),
+}).encode('utf-8')
+login_request = Request(
+    _baseURL + 'api/authenticate',
+    data=credentials,
+    headers={'Content-Type': 'application/json'},
+    method='POST',
+)
+with urlopen(login_request) as response:
+    auth = json.load(response)
+
+request = Request(
+    _baseURL + 'api/getusers',
+    headers={'Authorization': 'Bearer ' + auth['access_token']},
+)
+with urlopen(request) as response:
+    print(json.load(response))
 ```
 
 
